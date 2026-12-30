@@ -1,0 +1,119 @@
+/* Inicio. Papel cálido, tinta oscura y una sola textura: las curvas de nivel de un mapa.
+   El azul queda para el botón y los enlaces; el coral, para el punto y su camino. */
+.inicio {
+  --mark: 29 31 40; --paper: #f4efe4; --ink: #1d1f28; --line: #b3a78f; --curve: 150 134 104; --deep: #1f212b;
+  --rasgado: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNDAwIDIyMCcgcHJlc2VydmVBc3BlY3RSYXRpbz0nbm9uZSc+PHBhdGggZD0nTTAsMjIwIEwwLDYwIDQsNTkgNyw0NiAxMCw0OSAxMyw1OCAxNiw2MSAxOSw2OCAyMiw1NyAyNSw1MCAyOCw0NyAzMSw1MiAzNiw2NCA0MSw3MCA0NSw3NSA0OSw3NCA0OSw3OCA1MCw4MiA1Myw5NSA1NSwxMDMgNjEsMTA1IDY4LDk4IDY5LDEwMSA3MSwxMTYgNzQsMTExIDc3LDExNiA4MCwxMTAgODIsMTEwIDg3LDExMCA5MCwxMDggOTQsMTA5IDk3LDEwMCA5OSwxMDMgMTAwLDk5IDEwMyw4NCAxMDYsODYgMTA3LDg4IDEwOSw4MiAxMTUsNzggMTIwLDc1IDEyMSw3NyAxMjIsNjcgMTI2LDc3IDEzMSw3NiAxMzUsNzEgMTQwLDY5IDE0MSw2NCAxNDAsNjUgMTQ0LDcyIDE0Nyw3NCAxNDksODEgMTUyLDc5IDE1Miw3MyAxNTMsNzkgMTU1LDc1IDE1Nyw3MyAxNTksNzQgMTYwLDcwIDE2NSw3NyAxNzAsNzUgMTczLDcyIDE3NSw3MiAxODEsNzMgMTg3LDcxIDE4OSw3NyAxOTEsNjkgMTk1LDc3IDE5OSw4MiAyMDUsNzYgMjEwLDgxIDIxNCw4NCAyMTcsOTEgMjIxLDk0IDIyNSwxMTAgMjI2LDEwNyAyMjcsMTAzIDIzMCwxMDcgMjMyLDEwNCAyMzYsMTAwIDIzOSw5NiAyNDEsMTAwIDI0Miw5MyAyNDQsOTUgMjQ3LDk1IDI1MSw5OCAyNTUsODYgMjU3LDk3IDI2MCwxMDMgMjY0LDEwMiAyNjgsMTA1IDI3Myw5OSAyNzksOTkgMjgwLDk5IDI4Miw5NCAyODMsOTQgMjgzLDEwNCAyODUsMTAyIDI4NiwxMDQgMjg4LDEwMyAyODksOTIgMjkwLDkwIDI5Myw4OSAyOTcsOTUgMzAxLDg5IDMwNiw4OSAzMTEsODUgMzE1LDczIDMxOSw5MCAzMjEsODcgMzIzLDk2IDMyNyw5NCAzMzEsOTkgMzMzLDEwMyAzMzYsOTkgMzM4LDEwNyAzNDEsOTggMzQzLDEwMiAzNDYsMTA1IDM0OSwxMDQgMzUyLDEwMSAzNTUsMTAzIDM1NywxMDAgMzYyLDEwMSAzNjYsMTExIDM2OCwxMTAgMzcwLDExMiAzNzQsMTIxIDM3OSwxMjQgMzgyLDEyNSAzODYsMTMxIDM4OSwxMjAgMzkyLDEyMyAzOTQsMTE4IDM5NiwxMDYgNDAxLDExNiA0MDYsMTE0IDQwOCwxMDIgNDA5LDExMiA0MTEsMTA5IDQxMywxMTIgNDEzLDExNSA0MTQsMTAzIDQxNywxMDQgNDIxLDEwOSA0MjIsMTA2IDQyNCwxMDMgNDI4LDExMyA0MzMsMTE0IDQzNiwxMTQgNDM4LDEwNSA0NDMsMTA3IDQ0NywxMDIgNDUwLDk1IDQ1Myw5MCA0NTYsOTQgNDYwLDkxIDQ2Miw5OCA0NjMsMTA1IDQ2Nyw5OSA0NzEsOTMgNDc1LDkzIDQ3OCw5NCA0ODIsMTA0IDQ4NSwxMDcgNDg3LDExMyA0OTAsMTEyIDQ5NSwxMTAgNTAxLDEwOSA1MDUsMTEyIDUwOSwxMjYgNTEzLDEyNyA1MTYsMTI4IDUyMSwxMjcgNTI0LDEyNiA1MjcsMTMyIDUzMCwxMzEgNTMxLDEzMSA1MzMsMTMxIDUzNiwxMjkgNTM4LDExNSA1NDAsMTA5IDU0MiwxMTEgNTQ2LDEwOCA1NTAsMTA1IDU1Miw5MiA1NTUsODcgNTU1LDg5IDU1Niw5MCA1NTksOTIgNTYxLDg1IDU2Myw5MCA1NjgsODcgNTcyLDkxIDU3NiwxMDEgNTc4LDk5IDU4MCwxMDAgNTg2LDk2IDU5Miw5NCA1OTUsODggNTk5LDg3IDYwMSw4OSA2MDMsODggNjA0LDc5IDYwNiw4MyA2MDgsOTUgNjExLDk3IDYxMyw5NiA2MTYsODYgNjE3LDg2IDYyMSw4NSA2MjUsOTQgNjI4LDkxIDYzMCw5OSA2MzIsMTA4IDYzNiwxMDUgNjQwLDEwOSA2NDUsMTE0IDY0OSwxMTggNjUyLDExMSA2NTUsMTEwIDY1NiwxMDcgNjU3LDExOCA2NjEsMTA5IDY2NCwxMTAgNjY2LDExNyA2NjgsMTE3IDY2OSwxMTkgNjcwLDExMSA2NzQsMTE0IDY3OCwxMDMgNjgwLDEwMiA2ODIsMTA0IDY4NCw5NCA2ODcsOTggNjkwLDExMSA2OTMsMTE4IDY5OCwxMTggNzAzLDEyMSA3MDcsMTI5IDcxMSwxMzQgNzE1LDEzMCA3MTksMTI3IDcyMywxMjkgNzI3LDEyMiA3MzMsMTIyIDczNiwxMjAgNzM4LDExNyA3MzksMTA5IDc0MiwxMTcgNzQ1LDExNSA3NDcsMTIyIDc0OSwxMTkgNzQ5LDEyMSA3NTAsMTE2IDc1NSwxMTQgNzYwLDEyMiA3NjEsMTI4IDc2MSwxMjggNzY1LDEzMCA3NjksMTMyIDc3MiwxMzAgNzc1LDEzNiA3NzgsMTQwIDc4MywxNDIgNzg2LDE1MiA3ODksMTU1IDc5NiwxNDIgODAyLDE0MiA4MDUsMTM2IDgwOCwxMjcgODExLDEyMiA4MTQsMTI3IDgxOSwxMjcgODIzLDEyNyA4MjQsMTM0IDgyNiwxMjYgODMwLDEyNSA4MzQsMTEyIDgzNiwxMjMgODM4LDEzMSA4NDIsMTI3IDg0NSwxMjIgODQ4LDEyNSA4NTEsMTIxIDg1MywxMDkgODU1LDExNCA4NTUsMTA2IDg1NiwxMTEgODYwLDEwOCA4NjMsMTAxIDg2NiwxMDUgODcwLDExNSA4NzMsMTE2IDg3NiwxMTcgODgwLDExMSA4ODMsMTA5IDg4OSwxMTcgODk0LDExNSA4OTgsMTE1IDkwMCwxMTggOTA0LDEyMiA5MDcsMTIzIDkxMCwxMjkgOTEyLDEyNSA5MTMsMTMzIDkxNSwxMzMgOTE2LDEzNSA5MTgsMTM0IDkyMiwxMzAgOTI3LDEyNyA5MjgsMTI3IDkyOCwxMjEgOTMyLDExNyA5MzUsMTE2IDk0MCwxMjMgOTQ1LDEyNCA5NDgsMTI5IDk1MCwxMjcgOTUxLDEzNiA5NTIsMTQxIDk1NiwxMzYgOTYwLDEzNSA5NjMsMTM2IDk2NiwxNDQgOTY2LDE0NyA5NjcsMTYwIDk3MSwxNTIgOTc2LDE1OSA5NzksMTU5IDk4MywxNjQgOTg3LDE2NSA5OTEsMTU3IDk5OCwxNTcgMTAwNCwxNjMgMTAwNiwxNjYgMTAwNywxNzIgMTAxMSwxNjIgMTAxNiwxNjUgMTAxOCwxNzEgMTAyMSwxNzYgMTAyMiwxODEgMTAyNCwxODkgMTAyNiwxODggMTAyNywxODUgMTAzMywxODggMTAzOCwxOTMgMTA0MCwxOTEgMTA0MiwxOTcgMTA0NiwxOTEgMTA0OSwxOTQgMTA1MiwxOTMgMTA1NSwxODUgMTA2MCwxNzkgMTA2NSwxODggMTA2NywxOTEgMTA2OCwxODggMTA3MCwxOTEgMTA3MywxOTggMTA3NiwxOTMgMTA4MCwxODUgMTA4MSwxNzggMTA4MywxODQgMTA4NywxODkgMTA5MCwxOTEgMTA5MiwyMDAgMTA5MywxOTkgMTA5NSwxOTYgMTA5NywyMDUgMTEwMCwxOTggMTEwNCwxOTAgMTEwNiwxODEgMTEwOSwxODYgMTExMCwxODQgMTExMSwxODkgMTExNSwxODcgMTEyMCwxODQgMTEyMiwxNzcgMTEyNSwxNzYgMTEzMCwxODAgMTEzNSwxODEgMTEzNywxODUgMTEzOSwxNzggMTE0MCwxNzUgMTE0MSwxODEgMTE0NCwxNzQgMTE0NywxNzggMTE0OSwxNzggMTE1MiwxODkgMTE1NywxODQgMTE2MiwxOTYgMTE2MywxOTcgMTE2NCwxOTkgMTE2OCwxOTIgMTE3MiwxOTggMTE3NCwyMDMgMTE3NywxOTAgMTE4MCwxOTAgMTE4NCwxODYgMTE4NywxOTEgMTE4OSwxODUgMTE5MywxODggMTE5NiwxNzYgMTE5NywxNzQgMTE5OCwxNjMgMTIwMywxNjggMTIwOCwxNTcgMTIwOSwxNjYgMTIxMSwxNTUgMTIxNSwxNTUgMTIxOSwxNTIgMTIyMiwxNDQgMTIyNSwxNDkgMTIyOCwxMzkgMTIzMSwxMzggMTIzNSwxMzMgMTIzOSwxMzUgMTI0MywxMzEgMTI0NiwxMjkgMTI0OSwxMjEgMTI1MiwxMzAgMTI1NywxMjkgMTI2MiwxMzkgMTI2NSwxNDEgMTI2OCwxNDkgMTI2OSwxNTAgMTI3MCwxNDkgMTI3MiwxNDEgMTI3NSwxNDUgMTI3OCwxNDYgMTI4MSwxMzcgMTI4NCwxMzggMTI4NywxMzggMTI4OSwxMzQgMTI5MSwxNDggMTI5NCwxMzggMTI5NywxMjQgMTMwMCwxMjIgMTMwMiwxMTggMTMwOSwxMTkgMTMxNSwxMjEgMTMxOCwxMTQgMTMyMSwxMTAgMTMyNiwxMTIgMTMyOCwxMTUgMTMzMSwxMDkgMTMzNCwxMDcgMTMzNiwxMTUgMTMzOSwxMTAgMTM0MSwxMTkgMTM0MywxMTkgMTM0NiwxMjIgMTM1MCwxMTggMTM1MiwxMjMgMTM1MywxMTMgMTM1NiwxMTMgMTM1OSwxMTIgMTM2MywxMTkgMTM2OCwxMTkgMTM2OSwxMDggMTM3MCwxMDYgMTM3MywxMDcgMTM3Nyw5OSAxMzgyLDg3IDEzODgsODMgMTM4OSw4NCAxMzkxLDg2IDEzOTcsOTIgMTQwMyw4MCAxNDA2LDgyIDE0MTAsNjggMTQxMSw3MSAxNDEzLDc1IDE0MTUsNzkgMTQxNyw3MiAxNDIxLDU5IDE0MjUsNTEgMTQyOCw0OSAxNDMxLDQyIDE0MzEsNDQgMTQzMSw0OCAxNDM1LDUxIDE0MzksNDggMTQ0Miw0MCAxNDQ1LDMzIDE0NDcsMjAgMTQ1MCwyMiAxNDUyLDIzIDE0NTQsMjggMTQ1NywyNCAxNDYwLDMxIDE0NjQsNDAgMTQ2OSw0OSAxNDczLDU2IDE0NzcsNTkgMTQ3OCw1OSAxNDc5LDcyIDE0ODMsODAgMTQ4Niw3OSAxNDkyLDc0IDE0OTcsNzIgMTUwMCw2OCAxNTAzLDc1IDE1MDYsNzggMTUwOSw2NyAxNTExLDY0IDE1MTIsNjEgMTUxNiw1OSAxNTIwLDc0IDE1MjMsNzMgMTUyNiw2MiAxNTI4LDU1IDE1MzAsNTEgMTUzMSw1NiAxNTMyLDU4IDE1MzIsNTMgMTUzNSw2MSAxNTQxLDU1IDE1NDgsNTcgMTU1MSw1MCAxNTUzLDU3IDE1NTksNDQgMTU2NSw1NSAxNTcwLDU2IDE1NzUsNjIgMTU3Niw2NCAxNTc3LDYzIDE1NzcsNzMgMTU3Nyw3NiAxNTc5LDc2IDE1ODEsNzUgMTU4NCw3MyAxNTg3LDg2IDE1ODcsODMgMTU4OCw5MSAxNTk0LDgzIDE1OTksODcgMTYwMyw5MCAxNjA2LDgyIDE2MTAsODYgMTYxMyw4MiAxNjE5LDg0IDE2MjQsODggMTYyNiwxMDIgMTYyNywxMDYgMTYzMCwxMDcgMTYzNCwxMDUgMTYzOCwxMTIgMTY0MiwxMTYgMTY0NCwxMDkgMTY0NiwxMDkgMTY0OSwxMDkgMTY1MSwxMDYgMTY1NCwxMTIgMTY1NywxMjAgMTY2MCwxMTkgMTY2MiwxMjUgMTY2NCwxMzEgMTY2NiwxMjUgMTY2NiwxMjkgMTY2NSwxMjUgMTY3MCwxMzIgMTY3NSwxMzIgMTY3OSwxMzMgMTY4MywxMjEgMTY4OCwxMjQgMTY5MywxMTIgMTY5NywxMjIgMTcwMSwxMTcgMTcwNiwxMTYgMTcxMCwxMTIgMTcxMSwxMTUgMTcxMSwxMTcgMTcxMywxMTkgMTcxNCwxMjEgMTcxOCwxMjIgMTcyMywxMjggMTcyMywxMjYgMTcyNCwxMjYgMTcyOSwxMzAgMTczNCwxMzkgMTczNywxNTAgMTczOSwxNTQgMTc0NCwxNTAgMTc0OSwxNTAgMTc1MSwxNTEgMTc1MywxNTkgMTc1NywxNTMgMTc1OSwxNTYgMTc2MCwxNzAgMTc2MSwxNzcgMTc2NCwxNzYgMTc2NywxNzYgMTc2OCwxNzkgMTc2OSwxNzYgMTc3MywxNzkgMTc3NywxNzMgMTc3OSwxNzQgMTc4MSwxNzggMTc4MywxNzkgMTc4NSwxNzIgMTc4OSwxNjIgMTc5MiwxNjUgMTc5NSwxNjQgMTc5OSwxNjIgMTgwMywxNjUgMTgwNywxNjMgMTgwOSwxNTkgMTgxMCwxNTQgMTgxNSwxNjcgMTgyMCwxNjkgMTgyMywxNzIgMTgyNiwxNzYgMTgyOCwxNzMgMTgyOSwxODAgMTgzNSwxNzAgMTg0MSwxNzUgMTg0MywxNzAgMTg0NiwxNzggMTg1MCwxNjQgMTg1NSwxNjkgMTg2MCwxNTMgMTg2NiwxNTEgMTg2OSwxNDggMTg3MCwxMzMgMTg3MywxMzMgMTg3NywxMzEgMTg3OCwxMzAgMTg3OCwxMjcgMTg4MCwxMzYgMTg4MSwxMzMgMTg4NCwxMjUgMTg4OCwxMjIgMTg4OSwxMTkgMTg5MSwxMDYgMTg5NywxMDIgMTkwMywxMTAgMTkwNCwxMDEgMTkwNiwxMDEgMTkxMCwxMDQgMTkxNSwxMDIgMTkyMSw5NyAxOTI3LDk4IDE5MjksMTAzIDE5MzEsMTE1IDE5MzMsMTE3IDE5MzUsMTEyIDE5MzgsMTIzIDE5NDEsMTEyIDE5NDcsMTA5IDE5NTMsMTAxIDE5NTUsMTEzIDE5NTcsMTE3IDE5NjEsMTEwIDE5NjQsMTA5IDE5NjUsOTcgMTk2Niw5OSAxOTcwLDg5IDE5NzUsODkgMTk3Nyw5OSAxOTc4LDk0IDE5ODAsMTAzIDE5ODIsMTAzIDE5ODQsMTA2IDE5ODcsMTA0IDE5ODksMTE3IDE5OTIsMTE5IDE5OTQsMTEzIDE5OTUsMTA4IDE5OTgsMTEzIDIwMDEsMTE2IDIwMDMsMTI0IDIwMDYsMTIyIDIwMTEsMTI2IDIwMTYsMTMwIDIwMTgsMTM1IDIwMjEsMTM1IDIwMjQsMTI5IDIwMjgsMTM5IDIwMzAsMTQ4IDIwMzIsMTUxIDIwMzcsMTQ1IDIwNDEsMTQ0IDIwNDQsMTQ4IDIwNDYsMTQ3IDIwNDksMTQxIDIwNTMsMTQ1IDIwNTYsMTMzIDIwNjAsMTM5IDIwNjMsMTI3IDIwNjcsMTI0IDIwNzAsMTIzIDIwNzIsMTE2IDIwNzUsMTI1IDIwNzcsMTIyIDIwODAsMTI0IDIwODIsMTI5IDIwODQsMTE5IDIwODcsMTIwIDIwODgsMTI2IDIwOTAsMTIwIDIwOTQsMTIxIDIwOTksMTI1IDIxMDAsMTIxIDIxMDAsMTMxIDIxMDUsMTMzIDIxMTAsMTIzIDIxMTIsMTMwIDIxMTMsMTMzIDIxMTksMTI4IDIxMjQsMTM0IDIxMzAsMTMxIDIxMzUsMTI5IDIxMzgsMTM2IDIxNDAsMTQyIDIxNDMsMTQxIDIxNDUsMTQ4IDIxNDgsMTUwIDIxNTIsMTQ3IDIxNTQsMTQ3IDIxNTYsMTUwIDIxNTksMTQ4IDIxNjIsMTQ1IDIxNjUsMTU0IDIxNjgsMTQ4IDIxNzIsMTYwIDIxNzYsMTUyIDIxNzksMTU3IDIxODIsMTUzIDIxODcsMTU2IDIxOTEsMTYwIDIxOTIsMTYwIDIxOTIsMTUzIDIxOTQsMTQwIDIxOTYsMTM3IDIxOTgsMTM1IDIxOTksMTQxIDIyMDEsMTQyIDIyMDIsMTM0IDIyMDQsMTM4IDIyMDYsMTM3IDIyMTAsMTMyIDIyMTUsMTMzIDIyMjAsMTIyIDIyMjUsMTE0IDIyMjgsMTA1IDIyMzEsMTA0IDIyMzgsMTAxIDIyNDUsOTkgMjI0OCw5NSAyMjQ4LDEwMyAyMjUyLDk3IDIyNTUsMTEwIDIyNTYsMTAwIDIyNTcsOTQgMjI1OCw5MSAyMjYwLDg5IDIyNjEsOTIgMjI2Miw5OCAyMjY3LDkzIDIyNzIsOTUgMjI3Myw5NyAyMjc0LDkwIDIyNzksODQgMjI4NCw4NiAyMjg2LDgzIDIyODgsOTYgMjI5Myw5MSAyMjk3LDk4IDIzMDEsMTAzIDIzMDQsMTE2IDIzMDYsMTEyIDIzMDgsMTA2IDIzMTEsOTQgMjMxNSw5NyAyMzE4LDk2IDIzMjEsOTMgMjMyNSwxMDcgMjMyOSwxMDEgMjMzMiwxMTMgMjMzNSwxMTYgMjMzOSwxMTggMjM0NCwxMDcgMjM0OSwxMTUgMjM1NCwxMjMgMjM1NiwxMTkgMjM1NiwxMTkgMjM1OCwxMTkgMjM2MCwxMDMgMjM2MywxMDUgMjM2NSwxMDMgMjM2NywxMDMgMjM2OCw5OCAyMzcyLDk3IDIzNzUsMTA3IDIzNzksMTAyIDIzODMsMTAwIDIzODUsOTEgMjM4Nyw5NSAyMzkyLDEwMiAyMzk2LDEwMiAyNDAwLDExMCAyNDAwLDEyMiBMMjQwMCwyMjBaTTc5MCwxMjYgNzg2LDEyOSA3ODQsMTMyIDc4MSwxMzAgNzc3LDEyOCA3NzQsMTI1IDc3OCwxMjQgNzg0LDEyMyA3ODcsMTI0Wk05NTcsMTA5IDk1MSwxMTIgOTQ5LDExMyA5NDUsMTEyIDk0NCwxMTEgOTM5LDEwNyA5NDUsMTA0IDk0OSwxMDMgOTU1LDEwNlpNMTMzMyw5NCAxMzMyLDk2IDEzMjksOTYgMTMyNiw5NiAxMzI0LDk1IDEzMjYsOTMgMTMyOCw5MSAxMzMwLDkxIDEzMzEsOTJaTTE4NzQsMTE5IDE4NjksMTIxIDE4NjcsMTIzIDE4NjQsMTIyIDE4NjIsMTIxIDE4NjMsMTE4IDE4NjIsMTE1IDE4NjcsMTE1IDE4NjksMTE4Wk01MzUsMTEwIDUzMywxMTIgNTI5LDExMyA1MjYsMTEzIDUyMSwxMTEgNTI1LDExMCA1MjYsMTA3IDUyOSwxMDggNTMxLDEwOFpNMTM2NCw4OSAxMzY1LDkxIDEzNjMsOTEgMTM2MCw5MSAxMzYwLDkwIDEzNTksODggMTM2MCw4OCAxMzYyLDg3IDEzNjUsODhaTTE0MzMsMzggMTQyNiw0MCAxNDIzLDQyIDE0MTksNDMgMTQxNywzOSAxNDExLDM2IDE0MTYsMzQgMTQyNCwzMyAxNDMwLDM0Wk0xNTg1LDYxIDE1ODQsNjMgMTU3OSw2NCAxNTc0LDY0IDE1NzMsNjIgMTU3Miw2MCAxNTc2LDU5IDE1NzksNTcgMTU4MSw1OVpNNjUwLDEwNCA2NTIsMTA2IDY0NiwxMDkgNjQxLDEwOSA2MzQsMTA1IDY0MSwxMDIgNjQzLDk5IDY0Niw5OCA2NTMsMTAwWk0xNzU1LDE0MSAxNzU3LDE0NCAxNzUxLDE0NyAxNzQ1LDE0NCAxNzQwLDE0MiAxNzQxLDEzOSAxNzQ0LDEzOCAxNzUwLDEzNCAxNzU4LDEzOFpNMTEyOCwxNTUgMTEyOCwxNTcgMTEyNSwxNTcgMTEyMywxNTcgMTEyMywxNTYgMTEyMSwxNTUgMTEyMywxNTMgMTEyNiwxNTQgMTEyOCwxNTVaTTk5MSwxNDIgOTkxLDE0MyA5ODgsMTQ1IDk4MywxNDQgOTc5LDE0MyA5ODMsMTQxIDk4NSwxNDAgOTg4LDEzOCA5OTEsMTQwWk0xMzI5LDkxIDEzMjcsOTMgMTMyNCw5MyAxMzIwLDkzIDEzMTcsOTIgMTMxNyw5MCAxMzIwLDg4IDEzMjQsODcgMTMyNiw4OVpNNDc1LDg5IDQ3Miw5MiA0NjksOTQgNDY0LDkzIDQ2NCw5MSA0NjAsODggNDY1LDg3IDQ2OSw4NSA0NzMsODZaTTM0MSw3OCAzMzYsODEgMzMxLDg0IDMyNSw4MyAzMjUsODAgMzIyLDc2IDMyNiw3MyAzMzEsNzIgMzM1LDc1Wk0xNTY2LDM3IDE1NjcsMzkgMTU2NCwzOSAxNTYxLDQwIDE1NjAsMzggMTU2MSwzNiAxNTYxLDM0IDE1NjQsMzQgMTU2OCwzNVonLz48L3N2Zz4=");
+  --torn: clamp(3rem, 7vw, 7.5rem);
+  --color-bg: var(--paper); --color-surface: #fff; --color-surface-strong: #e8e0d0;
+  --color-text: var(--ink); --color-text-muted: #5e5b57; --color-border: #d9cfbc; --color-border-control: #7d776d;
+  background: var(--color-bg); color: var(--color-text);
+}
+[data-theme="dark"] .inicio {
+  --mark: 242 237 226; --paper: #16171d; --ink: #f2ede2; --line: #6b6456; --curve: 178 164 134; --deep: #22242f;
+  --color-surface: #20222a; --color-surface-strong: #2c2e38; --color-text-muted: #b0aba1; --color-border: #33343d; --color-border-control: #827d74;
+}
+.inicio .btn { border-radius: 99px; }
+.inicio main { overflow-x: clip; }
+.lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Barra */
+.inicio .navbar { border: 0; background: var(--paper); }
+.inicio .navbar__in { gap: var(--space-4); padding-inline: var(--space-gutter); }
+.inicio .navbar__name { margin-inline-end: var(--space-6); font-weight: var(--weight-bold); }
+.inicio .navbar__menu { position: relative; gap: var(--space-6); }
+.inicio .navbar__menu a { padding-inline: 0; }
+.inicio .navbar__menu a::after { display: none; }
+.inicio .navbar__menu a[aria-current] { text-decoration: none; }
+.navbar__end { display: flex; align-items: center; gap: var(--space-1); margin-left: auto; }
+.navbar__cv-short { display: none; }
+.way-line { position: absolute; inset: auto 0 0; height: 1px; pointer-events: none; }
+.way-line::before { content: ""; position: absolute; inset: 0; background: var(--line); transform: scaleX(var(--p, 0)); transform-origin: left; }
+.way-line::after { content: ""; position: absolute; left: calc(var(--p, 0) * (100% - 0.5rem)); top: -3.5px; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--color-dot); }
+@container navbar (max-width: 48rem) {
+  .navbar__cv-long { display: none; } .navbar__cv-short { display: inline; }
+  .inicio .navbar__toggle { display: inline-flex; margin: 0; order: 3; margin-inline-end: calc(-1 * var(--space-3)); }
+  .inicio .navbar__menu { position: absolute; inset: 100% 0 auto; display: none; gap: 0; padding: var(--space-2) var(--space-gutter) var(--space-6); background: var(--paper); border: 0; }
+  .inicio .navbar__menu.is-open { display: grid; }
+  .inicio .navbar__menu a { min-height: 3rem; font-size: var(--text-base); }
+}
+
+/* Hero: las curvas forman una cima donde está el punto, y el punto sigue el cursor */
+.hello { position: relative; display: grid; place-items: center; min-height: calc(100svh - var(--header-height)); padding: var(--space-12) var(--space-gutter) var(--space-16); overflow: clip; touch-action: pan-y; }
+.hello .lines { -webkit-mask: radial-gradient(60% 46% at 50% 50%, rgb(0 0 0 / 0.3) 45%, #000); mask: radial-gradient(60% 46% at 50% 50%, rgb(0 0 0 / 0.3) 45%, #000); }
+.hello__dot { display: none; position: absolute; left: -0.625rem; top: -0.625rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--color-dot); pointer-events: none; }
+.hello__text { position: relative; display: grid; gap: var(--space-6); justify-items: center; text-align: center; }
+.hello h1 { max-width: 10em; font-size: clamp(2.625rem, 1.3rem + 5.2vw, 6rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.048em; text-wrap: balance; }
+.hello .lead { max-width: 42ch; }
+
+/* Proyectos. Sin JavaScript o con movimiento reducido se leen uno debajo de otro */
+.drive { position: relative; scroll-margin-top: var(--header-height); }
+.case { display: grid; gap: var(--space-8); align-items: center; width: 100%; max-width: calc(var(--container) + 2 * var(--space-gutter)); margin-inline: auto; padding: var(--space-12) var(--space-gutter); scroll-margin-top: var(--header-height); }
+.case__text { display: grid; gap: var(--space-3); justify-items: start; max-width: 29rem; }
+.case__title { font-size: clamp(2rem, 1.3rem + 2.9vw, 4rem); font-weight: 700; line-height: 1; letter-spacing: -0.042em; text-wrap: balance; }
+.case__text > p:not(.muted) { font-size: var(--text-lead); line-height: 1.5; }
+.case__text .btn { margin-top: var(--space-3); }
+.case__screen { justify-self: center; width: auto; max-height: 30rem; border-radius: 1.375rem; rotate: 3deg; box-shadow: 0 0 0 1px rgb(29 31 40 / 0.12), 0 2rem 3.5rem -1.5rem rgb(29 31 40 / 0.35); transition: rotate var(--duration-base) var(--ease-spring); }
+.case--web .case__screen { border-radius: 0.875rem; rotate: -2deg; }
+@media (hover: hover) { .case:hover .case__screen { rotate: 0deg; } }
+@media (min-width: 52rem) { .case { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } }
+.road__names { display: flex; justify-content: space-between; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.road a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--color-text-muted); font-weight: 600; letter-spacing: -0.015em; text-decoration: none; white-space: nowrap; }
+.road a:hover, .road a[aria-current] { color: var(--ink); }
+.road__dot { display: none; }
+.drive:not(.is-live) .drive__stage { display: flex; flex-direction: column; }
+.drive:not(.is-live) :is(.lines, .road) { display: none; }
+
+/* En vivo: el mapa se recorre hacia adelante y cada proyecto crece hasta que llegas */
+.drive.is-live { --foot: 4.5; height: calc(100svh + 2 * 170svh); }
+.is-live .drive__stage { position: sticky; top: var(--header-height); height: calc(100svh - var(--header-height)); overflow: clip; }
+.is-live .lines { -webkit-mask: linear-gradient(transparent, #000 38%); mask: linear-gradient(transparent, #000 38%); }
+.is-live .drive__cases { position: absolute; inset: 0; bottom: calc((var(--foot) + 5) * 1rem); }
+.is-live .case { position: absolute; inset: 0; padding-block: var(--space-8) 0; pointer-events: none; }
+.is-live .case__text { position: relative; z-index: 1; visibility: hidden; pointer-events: auto; }
+.is-live .case.is-on .case__text { visibility: visible; }
+.is-live .case.is-on { z-index: 1; }
+/* Un halo de papel despeja las curvas detrás del texto */
+.is-live .case__text::before { content: ""; position: absolute; z-index: -1; inset: -4rem; background: radial-gradient(closest-side, var(--paper) 55%, transparent); pointer-events: none; }
+.is-live .case__screen { max-width: 100%; max-height: min(34rem, calc(100svh - var(--header-height) - 13rem)); rotate: none; transform-origin: 50% 100%; transition: none; pointer-events: auto; cursor: pointer; will-change: transform; }
+.is-live .case.is-on .case__screen { cursor: auto; }
+.is-live .road { position: absolute; z-index: 2; inset: auto 0 0; display: grid; place-items: center; height: calc(var(--foot) * 1rem); padding-inline: var(--space-gutter); background: linear-gradient(transparent, var(--paper) 45%); }
+.is-live .road__names { position: relative; width: min(100%, 30rem); }
+.is-live .road__names::before, .is-live .road__names::after { content: ""; position: absolute; inset: 0 0 auto; height: 2px; border-radius: 2px; background: var(--color-border); }
+.is-live .road__names::after { background: var(--color-dot); scale: var(--done, 0) 1; transform-origin: 0 50%; }
+@media (max-width: 51.99rem) {
+  .is-live .case { grid-template-rows: auto minmax(0, 1fr); align-content: start; gap: var(--space-6); padding-top: var(--space-6); }
+  .is-live .case__text { gap: var(--space-2); }
+  .is-live .case__text::before { inset: -2rem -1.5rem; }
+  .is-live .case__screen { max-height: 100%; min-height: 0; align-self: end; }
+}
+@media (max-width: 51.99rem) and (max-height: 38rem) { .is-live .case__text > p:not(.muted) { display: none; } }
+
+.block { position: relative; padding-block: clamp(5rem, 4rem + 6vw, 10rem); scroll-margin-top: var(--header-height); }
+.block--lines::before { content: ""; position: absolute; inset: 0 0 auto; height: 44rem; background: url("../img/inicio/curvas.svg") 50% 50% / max(100%, 60rem) auto no-repeat; opacity: 0.5; pointer-events: none; }
+.block > .container { position: relative; }
+.block + .block { padding-top: 0; }
+.phrase { max-width: 14em; font-size: clamp(2.125rem, 1.35rem + 3.1vw, 4.25rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.042em; text-wrap: balance; }
+#como-trabajo .phrase { margin-inline: auto; text-align: center; }
+.ways { display: grid; gap: var(--space-8) var(--space-12); margin-top: clamp(3rem, 6vw, 5rem); }
+.ways .h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.025em; }
+.ways > div { display: grid; gap: var(--space-2); align-content: start; padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
+@media (min-width: 52rem) { .ways { grid-template-columns: repeat(3, 1fr); } }
+.me { display: grid; gap: var(--space-16) clamp(2rem, 7vw, 7rem); align-items: start; }
+.me .story { grid-template-columns: none; }
+.me .story__text { max-width: 26ch; font-size: clamp(1.375rem, 1.1rem + 1.1vw, 2rem); line-height: 1.4; letter-spacing: -0.025em; }
+.me .story__text { font-weight: 600; }
+.me .timeline { margin: 0; }
+.me .timeline li { grid-template-columns: none; }
+@media (min-width: 60rem) { .me { grid-template-columns: 1fr 1fr; } }
+
+#sobre-mi { padding-bottom: calc(var(--torn) + clamp(5rem, 4rem + 5vw, 9rem)); }
+
+/* Cierre: una hoja oscura de borde rasgado */
+.bye { position: relative; padding-block: clamp(3rem, 2rem + 5vw, 6rem) var(--space-6); background: var(--deep); color: #f4efe4; scroll-margin-top: var(--header-height); --color-focus: #f4efe4; --color-text-muted: #c5beb0; --color-accent-text: #f4efe4; }
+.bye::before { content: ""; position: absolute; inset: calc(1px - var(--torn)) 0 auto; height: var(--torn); background: var(--deep); -webkit-mask: var(--rasgado) 50% 100% / max(100%, 60rem) 100% no-repeat; mask: var(--rasgado) 50% 100% / max(100%, 60rem) 100% no-repeat; pointer-events: none; }
+.bye__main { display: grid; gap: var(--space-4); justify-items: center; margin-bottom: clamp(4rem, 8vw, 7rem); text-align: center; }
+.bye__mail { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-top: var(--space-3); }
+.btn--light { background: #f4efe4; color: #1d1f28; }
+.btn--light:hover { background: #fff; }
+.btn--line { border-color: currentColor; color: #f4efe4; }
+.btn--line:hover { background: rgb(244 239 228 / 0.12); }
