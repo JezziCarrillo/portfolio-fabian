@@ -1,0 +1,36 @@
+/* Casos: cada capítulo abre con su frase al centro y sus objetos alrededor */
+.caso .toc--bar { background: var(--paper); }
+.scene--top { min-height: 0; padding-block: 6.5rem 4rem; }
+.scene--top .crumbs { margin-bottom: var(--space-2); }
+.caso .case-cover { overflow: visible; border-radius: 0; aspect-ratio: auto; }
+.caso .case-cover:not(.x) { object-fit: contain; }
+.caso .band { background: none; padding-block: clamp(4.5rem, 3rem + 6vw, 8.5rem); }
+.caso .band.sheet { background: var(--sheet); }
+.caso .band.sheet > .container { padding-block: 0; }
+.caso .band:has(+ .sheet) { padding-bottom: calc(var(--torn) + clamp(4.5rem, 3rem + 6vw, 8.5rem)); }
+.caso .band > .container { position: relative; gap: clamp(2.5rem, 2rem + 3vw, 5rem); }
+.caso .band__head { grid-template-columns: none; justify-items: center; gap: var(--space-4); text-align: center; }
+.caso .band__head .stack { justify-items: center; }
+.caso .band__head .stack > p:not(.five) { max-width: 56ch; }
+.caso .band .floats { inset: 0; height: 30rem; }
+.caso .band .floats img { --k: 2.5rem; display: none; }
+@media (min-width: 60rem) {
+  .caso .band .floats img { display: block; }
+  .caso .band .f1 { --w: clamp(6rem, 10vw, 9.5rem); left: 0; top: -1rem; }
+  .caso .band .f2 { --w: clamp(5rem, 8vw, 7.5rem); right: 0; top: 2rem; }
+  .caso .band.sheet .floats { position: absolute; }
+  .caso .band__head { padding-inline: 11rem; }
+  .scene--top { min-height: 40rem; }
+}
+/* En celular los objetos quedan en una fila pequeña sobre la frase */
+@media (max-width: 59.99rem) {
+  .caso .band .floats { position: static; display: flex; justify-content: center; align-items: center; gap: var(--space-6); height: auto; margin-bottom: -1rem; }
+  .caso .band .floats img { position: static; display: block; width: auto; height: 5rem; animation: none; }
+}
+.caso .panel { border-radius: 1.5rem; }
+.caso .panel:not(.tone-navy) { background: var(--color-surface); }
+.caso .tone-navy { --color-bg: var(--king); --color-text-muted: #c3cdec; }
+.caso .story { justify-content: center; }
+.caso .range__bar { background: linear-gradient(to right, transparent var(--a), var(--line) var(--a) var(--b), transparent var(--b)), var(--color-surface-strong); }
+.caso .measure { margin-inline: auto; text-align: center; }
+.caso .small.muted { text-align: center; }
