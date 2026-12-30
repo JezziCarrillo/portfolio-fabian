@@ -1,0 +1,94 @@
+/* Movimiento del portafolio.
+   1. Una sola cosa protagonista a la vez: si la portada viaja, el resto solo aparece.
+   2. El texto se mueve poco (--shift); las imágenes y las líneas se revelan, no se desplazan.
+   3. Cada elemento entra una vez. Al volver a subir, ya está ahí.
+   4. Lo serio no rebota: el rebote (--ease-spring) es del punto y de lo que se toca.
+   5. Con "reducir movimiento" activo, todo aparece de inmediato. */
+
+/* Reveals. La clase .motion la pone motion.js: sin JavaScript todo se ve desde el inicio. */
+.motion [data-reveal]:not(.is-in) { opacity: 0; }
+.motion [data-reveal="group"]:not(.is-in) { opacity: 1; }
+.word { display: inline-block; }
+
+/* Avance de lectura, para los casos */
+.progress { position: absolute; inset: auto 0 -1px; height: 2px; background: var(--color-accent-text); transform: scaleX(0); transform-origin: left; }
+@supports (animation-timeline: scroll()) {
+  .progress { animation: progress linear both; animation-timeline: scroll(root); }
+}
+@keyframes progress { to { transform: scaleX(1); } }
+
+/* Respuesta de los componentes */
+.btn { transition: background-color var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast), scale var(--duration-medium) var(--ease-spring); }
+.btn:not(:disabled):active { scale: 0.95; }
+.btn svg { transition: transform var(--duration-medium) var(--ease-spring); }
+.project__media { transition: scale var(--duration-medium) var(--ease-spring), rotate var(--duration-medium) var(--ease-spring); }
+.project:active .project__media { scale: 0.985; }
+.icon-sun, .icon-moon { animation: turn var(--duration-base) var(--ease-spring); }
+@keyframes turn { from { rotate: -90deg; opacity: 0; } }
+
+/* El punto: el "toca aquí" de un prototipo, convertido en personaje.
+   Cierra el título, marca la página actual, sigue el cursor en las portadas y guía los flujos. */
+.dot { display: inline-block; width: 0.17em; height: 0.17em; margin-left: 0.07em; border-radius: 50%; background: var(--color-dot); }
+.word:has(.dot) { white-space: nowrap; }
+.navbar__menu a { position: relative; }
+.navbar__menu a[aria-current] { text-decoration: none; }
+.navbar__menu a::after { content: ""; position: absolute; left: 50%; bottom: 0.25rem; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--color-dot); scale: 0; transition: scale var(--duration-medium) var(--ease-spring); }
+.navbar__menu a[aria-current]::after { scale: 1; }
+.project__dot { position: absolute; left: 0; top: 0; z-index: 1; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; margin: -1.75rem 0 0 -1.75rem; border-radius: 50%; background: var(--color-dot); color: var(--color-on-dot); pointer-events: none; scale: 0; translate: var(--px, 0) var(--py, 0); transition: scale var(--duration-medium) var(--ease-spring), translate var(--duration-medium) var(--ease-out); }
+.project__dot svg { width: 1.375rem; height: 1.375rem; }
+.project__media { position: relative; }
+.project__media.has-dot .project__dot { scale: 1; }
+
+@container navbar (max-width: 40rem) {
+  .navbar__menu a { justify-self: start; }
+  .navbar__menu a::after { left: auto; right: -1rem; bottom: auto; top: calc(50% - 3px); margin: 0; }
+  .navbar__menu.is-open { animation: menu var(--duration-medium) var(--ease-out); }
+  .navbar__menu.is-open a { animation: rise var(--duration-medium) var(--ease-out) backwards; }
+  .navbar__menu.is-open a:nth-child(2) { animation-delay: 40ms; }
+  .navbar__menu.is-open a:nth-child(3) { animation-delay: 80ms; }
+  .navbar__menu.is-open a:nth-child(n + 4) { animation-delay: 120ms; }
+}
+@keyframes menu { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+@media (hover: hover) {
+  .btn[href]:hover svg { transform: translateX(3px); }
+  .btn[data-icon="down"]:hover svg { transform: translateY(2px); }
+  .navbar__menu a:not([aria-current]):hover::after { scale: 0.6; }
+  .project:hover .project__media { rotate: -0.8deg; }
+}
+
+/* Cambio de página. La portada tocada viaja hasta su lugar en el caso (nombre "portada"). */
+@view-transition { navigation: auto; }
+.site-nav { view-transition-name: menu; }
+.case-cover { view-transition-name: portada; }
+::view-transition-group(menu) { z-index: 10; }
+::view-transition-group(portada) { animation-duration: var(--duration-base); animation-timing-function: var(--ease-in-out); }
+::view-transition-image-pair(portada) { overflow: hidden; border-radius: var(--radius-lg); }
+::view-transition-old(portada), ::view-transition-new(portada) { width: 100%; height: 100%; object-fit: cover; }
+::view-transition-old(root) { animation: page-out var(--duration-fast) linear both; }
+::view-transition-new(root) { animation: page-in var(--duration-medium) var(--ease-out) var(--duration-fast) both; }
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; } }
+
+/* Alternativa para navegadores sin transición entre páginas */
+.is-leaving main, .is-leaving .footer { opacity: 0; transition: opacity var(--duration-fast) linear; }
+
+/* Cambio de tema: el nuevo se abre desde el botón */
+.theme-shift .site-nav, .theme-shift .case-cover, .demo-shift .site-nav { view-transition-name: none; }
+.theme-shift::view-transition-old(root) { animation: none; }
+.theme-shift::view-transition-new(root) { animation: theme-open var(--duration-base) var(--ease-in-out) both; mix-blend-mode: normal; }
+@keyframes theme-open { from { clip-path: circle(0 at var(--tx) var(--ty)); } to { clip-path: circle(var(--tr) at var(--tx) var(--ty)); } }
+
+/* Una transición dentro de la página no debe animar la página entera */
+.demo-shift::view-transition-old(root), .demo-shift::view-transition-new(root) { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .motion [data-reveal] { opacity: 1 !important; }
+  .btn:active, .project:active .project__media { scale: none; }
+  .project:hover .project__media { rotate: none; }
+  .progress { display: none; }
+}
+@media print { .motion [data-reveal] { opacity: 1 !important; } }

@@ -1,0 +1,76 @@
+/* Franjas: cada idea ocupa el ancho completo con su propio color.
+   Un tono redefine los tokens semánticos, así los componentes de adentro se adaptan solos. */
+.tone-sky, .tone-peri {
+  --color-bg: var(--blue-200); --color-surface: var(--blue-100); --color-surface-strong: var(--blue-100);
+  --color-text: var(--neutral-950); --color-text-muted: #2a3765; --color-border: #8c9fd8; --color-border-control: #4a5a8f;
+  --color-accent: var(--blue-700); --color-accent-hover: var(--blue-800); --color-accent-active: var(--blue-900); --color-on-accent: var(--neutral-0);
+  --color-accent-text: var(--blue-700); --color-accent-soft: var(--blue-100); --color-focus: var(--blue-800);
+}
+.tone-peri { --color-bg: var(--blue-300); }
+.tone-king, .tone-blue, .tone-navy {
+  --color-bg: var(--blue-700); --color-surface: var(--blue-800); --color-surface-strong: var(--blue-800);
+  --color-text: var(--neutral-0); --color-text-muted: var(--blue-100); --color-border: var(--blue-500); --color-border-control: var(--blue-300);
+  --color-accent: var(--neutral-0); --color-accent-hover: var(--blue-100); --color-accent-active: var(--blue-200); --color-on-accent: var(--blue-900);
+  --color-accent-text: var(--blue-200); --color-accent-soft: var(--blue-600); --color-focus: var(--neutral-0); --color-dot: var(--coral-400);
+}
+.tone-blue { --color-bg: var(--blue-600); }
+.tone-navy { --color-bg: var(--blue-900); --color-border: var(--blue-600); }
+.tone-soft { --color-bg: var(--blue-50); --color-surface: var(--neutral-0); --color-border: var(--blue-200); }
+.tone-coral {
+  --color-bg: var(--coral-500); --color-surface: var(--coral-400); --color-text: var(--neutral-950); --color-text-muted: var(--neutral-950);
+  --color-border: rgb(12 16 25 / 0.35); --color-border-control: var(--neutral-950);
+  --color-accent: var(--neutral-950); --color-accent-hover: var(--neutral-850); --color-accent-active: var(--neutral-800); --color-on-accent: var(--neutral-0);
+  --color-accent-text: var(--neutral-950); --color-accent-soft: var(--coral-400); --color-focus: var(--neutral-950); --color-dot: var(--neutral-950);
+}
+.tone-ink {
+  --color-bg: var(--neutral-950); --color-text: #e8ebf2; --color-text-muted: #a4adbf; --color-border: var(--neutral-800);
+  --color-accent-text: var(--blue-300); --color-focus: var(--blue-300);
+}
+/* En modo oscuro las franjas claras bajan a azul profundo */
+[data-theme="dark"] .tone-sky:not(.panel) {
+  --color-surface: var(--blue-800); --color-surface-strong: var(--blue-800);
+  --color-bg: var(--blue-900); --color-text: var(--neutral-0); --color-text-muted: var(--blue-200); --color-border: var(--blue-700); --color-border-control: var(--blue-400);
+  --color-accent: var(--blue-500); --color-accent-hover: #3853ba; --color-accent-active: var(--blue-600); --color-accent-text: var(--blue-300); --color-accent-soft: var(--blue-800); --color-focus: var(--blue-300); --color-dot: var(--coral-400);
+}
+[data-theme="dark"] .tone-soft { --color-bg: var(--neutral-900); --color-surface: var(--neutral-850); --color-border: var(--neutral-800); }
+
+.band { padding-block: clamp(4rem, 3rem + 4vw, 7rem); background: var(--color-bg); color: var(--color-text); scroll-margin-top: var(--header-height); }
+.band > .container { display: grid; gap: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+.band > .container > * { min-width: 0; }
+.band__head { display: grid; gap: var(--space-4) var(--space-16); }
+@media (min-width: 52rem) { .band__head { grid-template-columns: 1fr 1fr; align-items: end; } }
+
+/* Panel: una pieza de información con su color y una sola acción */
+.panel { padding: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); border-radius: 1.75rem; background: var(--color-bg); color: var(--color-text); }
+
+/* Proyecto en panel: la portada y el texto comparten fondo y se leen como una sola pieza */
+.project.panel { padding: 0; gap: 0; overflow: hidden; align-content: stretch; grid-template-rows: auto 1fr; transition: scale var(--duration-medium) var(--ease-spring); }
+.project.panel .project__media { border: 0; border-radius: 0; background: none; }
+.project.panel .project__body { gap: var(--space-3); align-content: start; grid-template-rows: auto auto auto 1fr; padding: clamp(1.25rem, 1rem + 1.4vw, 2.25rem); padding-top: var(--space-2); }
+.project.panel .tag { color: var(--color-text-muted); }
+.project.panel .project__title { font-size: var(--text-h2); font-weight: var(--weight-title); line-height: 1.2; letter-spacing: -0.016em; }
+.project.panel .project__go { align-self: end; margin-top: var(--space-3); }
+.project.panel:hover .project__link { color: inherit; }
+.project.panel .project__link::after { border-radius: 1.75rem; }
+.project.panel .project__link:focus-visible::after { outline: 3px solid var(--color-focus); outline-offset: -7px; }
+.project.panel:active { scale: 0.99; }
+.project.panel:active .project__media { scale: none; }
+@media (hover: hover) {
+  .project.panel:hover .project__media { rotate: none; }
+  .project.panel:hover .project__go { background: var(--color-accent-hover); }
+  .project.panel:hover .project__go svg { transform: translateX(4px); }
+}
+@media (min-width: 56rem) {
+  .project--wide.panel { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); grid-template-rows: auto; align-items: stretch; }
+  .project--wide.panel .project__body { padding-block: var(--space-12); padding-left: var(--space-2); padding-right: var(--space-12); }
+}
+
+.site-foot { padding-block: var(--space-6); background: var(--color-bg); color: var(--color-text); }
+
+/* Contacto: el punto crece hasta ocupar la franja */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .band--grow { animation: grow linear both; animation-timeline: view(); animation-range: entry 5% entry 75%; }
+  }
+}
+@keyframes grow { from { clip-path: circle(2.5rem at 50% 4rem); } to { clip-path: circle(150% at 50% 4rem); } }

@@ -1,0 +1,146 @@
+/* Tokens del portafolio.
+   1. Primitivos: la paleta cruda. No se usan directamente en componentes.
+   2. Semánticos: lo que usan los componentes. Cambian con el tema. */
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("../fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("../fonts/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  /* Azul rey */
+  --blue-50: #eef2fc;
+  --blue-100: #dbe3f9;
+  --blue-200: #b9c8f3;
+  --blue-300: #a6b8f0;
+  --blue-400: #6f8ce8;
+  --blue-500: #4360ca;
+  --blue-600: #2b46ac;
+  --blue-700: #19308a;
+  --blue-800: #13256c;
+  --blue-900: #0f1c50;
+
+  /* Coral: solo para el punto */
+  --coral-400: #ff7a5c;
+  --coral-500: #f2583a;
+
+  /* Neutros con un matiz azul */
+  --neutral-0: #ffffff;
+  --neutral-50: #f5f7fa;
+  --neutral-100: #eaedf3;
+  --neutral-200: #d9dee8;
+  --neutral-400: #99a2b5;
+  --neutral-500: #737d93;
+  --neutral-600: #515b71;
+  --neutral-800: #252c3c;
+  --neutral-850: #1c2230;
+  --neutral-900: #151a25;
+  --neutral-950: #0c1019;
+
+  /* Espacios, base 4 px */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+  --space-section: clamp(4rem, 3rem + 5vw, 8rem);
+  --space-gutter: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
+
+  /* Tipografía */
+  --font-serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lead: clamp(1.0625rem, 1.03rem + 0.2vw, 1.1875rem);
+  --text-h3: 1.125rem;
+  --text-h2: clamp(1.375rem, 1.28rem + 0.45vw, 1.75rem);
+  --text-h1: clamp(1.75rem, 1.55rem + 1vw, 2.5rem);
+  /* Único tamaño grande: una vez por página */
+  --text-display: clamp(2.375rem, 1.85rem + 2.4vw, 4rem);
+  --weight-regular: 400;
+  --weight-title: 450;
+  --weight-medium: 500;
+  --weight-bold: 600;
+
+  /* Controles */
+  --control-md: 2.75rem;
+  --control-sm: 2.25rem;
+  --icon: 1rem;
+  --header-height: 4rem;
+
+  /* Forma */
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --measure: 65ch;
+  --container: 75rem;
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);      /* lo que entra o responde */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.2, 1);    /* lo que viaja de un lugar a otro */
+  /* Rebote corto: se pasa un poco y vuelve. Solo para el punto y lo que se toca. */
+  --ease-spring: linear(0, 0.32 9%, 0.78 20%, 1.03 30%, 1.09 38%, 1.07 46%, 1 61%, 0.985 72%, 1);
+  --duration-fast: 140ms;    /* respuesta: hover, presionar */
+  --duration-medium: 320ms;  /* cambio de estado: menú, tema, notas */
+  --duration-base: 600ms;    /* entrada de contenido y cambio de página */
+  --duration-slow: 900ms;    /* solo imágenes y líneas */
+  --stagger: 70ms;           /* espera entre elementos de un grupo */
+  --shift: 1rem;             /* distancia máxima que recorre un texto */
+}
+
+/* Tema claro */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: var(--neutral-0);
+  --color-surface: var(--neutral-50);
+  --color-surface-strong: var(--neutral-100);
+  --color-text: var(--neutral-900);
+  --color-text-muted: var(--neutral-600);
+  --color-border: var(--neutral-200);
+  --color-border-control: var(--neutral-500);
+  --color-accent: var(--blue-700);
+  --color-accent-hover: var(--blue-800);
+  --color-accent-active: var(--blue-900);
+  --color-on-accent: var(--neutral-0);
+  --color-accent-text: var(--blue-700);
+  --color-accent-soft: var(--blue-50);
+  --color-dot: var(--coral-500);
+  --color-on-dot: var(--neutral-950);
+  --color-focus: var(--blue-600);
+}
+
+/* Tema oscuro: el azul se aclara para conservar contraste */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: var(--neutral-950);
+  --color-surface: var(--neutral-900);
+  --color-surface-strong: var(--neutral-850);
+  --color-text: #e8ebf2;
+  --color-text-muted: #a4adbf;
+  --color-border: var(--neutral-800);
+  --color-border-control: var(--neutral-500);
+  --color-accent: var(--blue-500);
+  --color-accent-hover: #3853ba;
+  --color-accent-active: var(--blue-600);
+  --color-on-accent: var(--neutral-0);
+  --color-accent-text: var(--blue-300);
+  --color-accent-soft: #1a2442;
+  --color-dot: var(--coral-400);
+  --color-on-dot: var(--neutral-950);
+  --color-focus: var(--blue-300);
+}
