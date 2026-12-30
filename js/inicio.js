@@ -102,7 +102,9 @@
   // Sin cursor, el punto pasea alrededor del título
   const wander = (t) => {
     const [W, H] = land.size(), s = t / 1000 * 0.32 - 0.7;
-    return { x: W * (0.5 + 0.41 * Math.cos(s)), y: H * (0.5 + 0.4 * Math.sin(s)) };
+    // En pantallas angostas va por la franja libre de abajo, para no pisar el texto
+    if (W < 760) return { x: W * (0.5 + 0.38 * Math.cos(s)), y: H - 40 + 12 * Math.sin(s * 2) };
+    return { x: W * (0.5 + 0.455 * Math.cos(s)), y: H * (0.5 + 0.4 * Math.sin(s)) };
   };
   const roam = (now) => {
     const dt = Math.min(40, now - before || 16);
@@ -177,7 +179,7 @@
   };
   const fine = survey(0.5), broad = survey(1.4);
 
-  let W = 0, H = 0, unit = 0, sky = 0, tall = 0, tone = {}, spots = [], pos = null, aimPos = 0, sway = 0, swayTo = 0, running = 0, clock = 0, near = -1;
+  let W = 0, H = 0, unit = 0, sky = 0, tall = 0, tone = {}, spots = [], pos = null, aimPos = 0, sway = 0, swayTo = 0, nod = 0, nodTo = 0, running = 0, clock = 0, near = -1;
   const render = () => {
     const z0 = pos * GAP - NEAR, f = unit * NEAR, mid = W / 2;
     const camX = trail(pos * GAP) * 0.55 + sway;
@@ -251,6 +253,8 @@
         const rest = trail(n * GAP) * 0.55;
         const sx = mid + (x - mid + unit * (rest - camX)) * s, sy = sky + (y - sky) * s;
         shot.style.transform = `translate(${(sx - x).toFixed(1)}px, ${(sy - y).toFixed(1)}px) scale(${s.toFixed(4)})`;
+        // De lejos se ve de lado y gira hacia ti al llegar
+        shot.style.setProperty('--turn', (-34 * clamp((d - NEAR) / 24) + 40 * clamp((NEAR - d) / 6)).toFixed(2));
         shot.style.opacity = Math.min(clamp((62 - d) / 14), clamp((d - NEAR * 0.42) / (NEAR * 0.4))).toFixed(3);
       }
       const away = n - pos, show = clamp(1 - (Math.abs(away) - 0.03) / 0.13);
@@ -260,6 +264,8 @@
     });
     const now = Math.round(pos);
     if (now !== near) { near = now; names.forEach((a, n) => (n === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); }
+    drive.style.setProperty('--tx', (sway * 13).toFixed(2));
+    drive.style.setProperty('--ty', (nod * -9).toFixed(2));
     drive.style.setProperty('--done', (pos / LAST).toFixed(4));
   };
   const read = () => {
@@ -274,8 +280,9 @@
     clock = now;
     pos += (aimPos - pos) * k;
     sway += (swayTo - sway) * k * 0.5;
-    const still = Math.abs(aimPos - pos) < 0.0004 && Math.abs(swayTo - sway) < 0.004;
-    if (still) { pos = aimPos; sway = swayTo; }
+    nod += (nodTo - nod) * k * 0.5;
+    const still = Math.abs(aimPos - pos) < 0.0004 && Math.abs(swayTo - sway) < 0.004 && Math.abs(nodTo - nod) < 0.004;
+    if (still) { pos = aimPos; sway = swayTo; nod = nodTo; }
     render();
     running = still ? 0 : requestAnimationFrame(step);
   };
@@ -330,7 +337,7 @@
     e.preventDefault();
     go(clamp(near + way, 0, LAST));
   });
-  drive.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { swayTo = (e.clientX / innerWidth - 0.5) * 1.4; read(); } });
+  drive.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { swayTo = (e.clientX / innerWidth - 0.5) * 1.4; nodTo = e.clientY / innerHeight - 0.5; read(); } });
   addEventListener('scroll', read, { passive: true });
   addEventListener('resize', () => { land.fit(); size(); });
   new MutationObserver(() => { land.fit(); size(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
