@@ -1,0 +1,178 @@
+/* Inicio: un solo paisaje que se recorre.
+   Al bajar, la cámara avanza por la carretera; cada valla es un proyecto. Después, hojas de papel rasgado. */
+.ruta {
+  --paper: #f4eddf; --ink: #17214f;
+  --cream: #fbf5e9; --king: #1b338f;
+  --rasgado: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNDAwIDIyMCcgcHJlc2VydmVBc3BlY3RSYXRpbz0nbm9uZSc+PHBhdGggZD0nTTAsMjIwIEwwLDYwIDQsNTkgNyw0NiAxMCw0OSAxMyw1OCAxNiw2MSAxOSw2OCAyMiw1NyAyNSw1MCAyOCw0NyAzMSw1MiAzNiw2NCA0MSw3MCA0NSw3NSA0OSw3NCA0OSw3OCA1MCw4MiA1Myw5NSA1NSwxMDMgNjEsMTA1IDY4LDk4IDY5LDEwMSA3MSwxMTYgNzQsMTExIDc3LDExNiA4MCwxMTAgODIsMTEwIDg3LDExMCA5MCwxMDggOTQsMTA5IDk3LDEwMCA5OSwxMDMgMTAwLDk5IDEwMyw4NCAxMDYsODYgMTA3LDg4IDEwOSw4MiAxMTUsNzggMTIwLDc1IDEyMSw3NyAxMjIsNjcgMTI2LDc3IDEzMSw3NiAxMzUsNzEgMTQwLDY5IDE0MSw2NCAxNDAsNjUgMTQ0LDcyIDE0Nyw3NCAxNDksODEgMTUyLDc5IDE1Miw3MyAxNTMsNzkgMTU1LDc1IDE1Nyw3MyAxNTksNzQgMTYwLDcwIDE2NSw3NyAxNzAsNzUgMTczLDcyIDE3NSw3MiAxODEsNzMgMTg3LDcxIDE4OSw3NyAxOTEsNjkgMTk1LDc3IDE5OSw4MiAyMDUsNzYgMjEwLDgxIDIxNCw4NCAyMTcsOTEgMjIxLDk0IDIyNSwxMTAgMjI2LDEwNyAyMjcsMTAzIDIzMCwxMDcgMjMyLDEwNCAyMzYsMTAwIDIzOSw5NiAyNDEsMTAwIDI0Miw5MyAyNDQsOTUgMjQ3LDk1IDI1MSw5OCAyNTUsODYgMjU3LDk3IDI2MCwxMDMgMjY0LDEwMiAyNjgsMTA1IDI3Myw5OSAyNzksOTkgMjgwLDk5IDI4Miw5NCAyODMsOTQgMjgzLDEwNCAyODUsMTAyIDI4NiwxMDQgMjg4LDEwMyAyODksOTIgMjkwLDkwIDI5Myw4OSAyOTcsOTUgMzAxLDg5IDMwNiw4OSAzMTEsODUgMzE1LDczIDMxOSw5MCAzMjEsODcgMzIzLDk2IDMyNyw5NCAzMzEsOTkgMzMzLDEwMyAzMzYsOTkgMzM4LDEwNyAzNDEsOTggMzQzLDEwMiAzNDYsMTA1IDM0OSwxMDQgMzUyLDEwMSAzNTUsMTAzIDM1NywxMDAgMzYyLDEwMSAzNjYsMTExIDM2OCwxMTAgMzcwLDExMiAzNzQsMTIxIDM3OSwxMjQgMzgyLDEyNSAzODYsMTMxIDM4OSwxMjAgMzkyLDEyMyAzOTQsMTE4IDM5NiwxMDYgNDAxLDExNiA0MDYsMTE0IDQwOCwxMDIgNDA5LDExMiA0MTEsMTA5IDQxMywxMTIgNDEzLDExNSA0MTQsMTAzIDQxNywxMDQgNDIxLDEwOSA0MjIsMTA2IDQyNCwxMDMgNDI4LDExMyA0MzMsMTE0IDQzNiwxMTQgNDM4LDEwNSA0NDMsMTA3IDQ0NywxMDIgNDUwLDk1IDQ1Myw5MCA0NTYsOTQgNDYwLDkxIDQ2Miw5OCA0NjMsMTA1IDQ2Nyw5OSA0NzEsOTMgNDc1LDkzIDQ3OCw5NCA0ODIsMTA0IDQ4NSwxMDcgNDg3LDExMyA0OTAsMTEyIDQ5NSwxMTAgNTAxLDEwOSA1MDUsMTEyIDUwOSwxMjYgNTEzLDEyNyA1MTYsMTI4IDUyMSwxMjcgNTI0LDEyNiA1MjcsMTMyIDUzMCwxMzEgNTMxLDEzMSA1MzMsMTMxIDUzNiwxMjkgNTM4LDExNSA1NDAsMTA5IDU0MiwxMTEgNTQ2LDEwOCA1NTAsMTA1IDU1Miw5MiA1NTUsODcgNTU1LDg5IDU1Niw5MCA1NTksOTIgNTYxLDg1IDU2Myw5MCA1NjgsODcgNTcyLDkxIDU3NiwxMDEgNTc4LDk5IDU4MCwxMDAgNTg2LDk2IDU5Miw5NCA1OTUsODggNTk5LDg3IDYwMSw4OSA2MDMsODggNjA0LDc5IDYwNiw4MyA2MDgsOTUgNjExLDk3IDYxMyw5NiA2MTYsODYgNjE3LDg2IDYyMSw4NSA2MjUsOTQgNjI4LDkxIDYzMCw5OSA2MzIsMTA4IDYzNiwxMDUgNjQwLDEwOSA2NDUsMTE0IDY0OSwxMTggNjUyLDExMSA2NTUsMTEwIDY1NiwxMDcgNjU3LDExOCA2NjEsMTA5IDY2NCwxMTAgNjY2LDExNyA2NjgsMTE3IDY2OSwxMTkgNjcwLDExMSA2NzQsMTE0IDY3OCwxMDMgNjgwLDEwMiA2ODIsMTA0IDY4NCw5NCA2ODcsOTggNjkwLDExMSA2OTMsMTE4IDY5OCwxMTggNzAzLDEyMSA3MDcsMTI5IDcxMSwxMzQgNzE1LDEzMCA3MTksMTI3IDcyMywxMjkgNzI3LDEyMiA3MzMsMTIyIDczNiwxMjAgNzM4LDExNyA3MzksMTA5IDc0MiwxMTcgNzQ1LDExNSA3NDcsMTIyIDc0OSwxMTkgNzQ5LDEyMSA3NTAsMTE2IDc1NSwxMTQgNzYwLDEyMiA3NjEsMTI4IDc2MSwxMjggNzY1LDEzMCA3NjksMTMyIDc3MiwxMzAgNzc1LDEzNiA3NzgsMTQwIDc4MywxNDIgNzg2LDE1MiA3ODksMTU1IDc5NiwxNDIgODAyLDE0MiA4MDUsMTM2IDgwOCwxMjcgODExLDEyMiA4MTQsMTI3IDgxOSwxMjcgODIzLDEyNyA4MjQsMTM0IDgyNiwxMjYgODMwLDEyNSA4MzQsMTEyIDgzNiwxMjMgODM4LDEzMSA4NDIsMTI3IDg0NSwxMjIgODQ4LDEyNSA4NTEsMTIxIDg1MywxMDkgODU1LDExNCA4NTUsMTA2IDg1NiwxMTEgODYwLDEwOCA4NjMsMTAxIDg2NiwxMDUgODcwLDExNSA4NzMsMTE2IDg3NiwxMTcgODgwLDExMSA4ODMsMTA5IDg4OSwxMTcgODk0LDExNSA4OTgsMTE1IDkwMCwxMTggOTA0LDEyMiA5MDcsMTIzIDkxMCwxMjkgOTEyLDEyNSA5MTMsMTMzIDkxNSwxMzMgOTE2LDEzNSA5MTgsMTM0IDkyMiwxMzAgOTI3LDEyNyA5MjgsMTI3IDkyOCwxMjEgOTMyLDExNyA5MzUsMTE2IDk0MCwxMjMgOTQ1LDEyNCA5NDgsMTI5IDk1MCwxMjcgOTUxLDEzNiA5NTIsMTQxIDk1NiwxMzYgOTYwLDEzNSA5NjMsMTM2IDk2NiwxNDQgOTY2LDE0NyA5NjcsMTYwIDk3MSwxNTIgOTc2LDE1OSA5NzksMTU5IDk4MywxNjQgOTg3LDE2NSA5OTEsMTU3IDk5OCwxNTcgMTAwNCwxNjMgMTAwNiwxNjYgMTAwNywxNzIgMTAxMSwxNjIgMTAxNiwxNjUgMTAxOCwxNzEgMTAyMSwxNzYgMTAyMiwxODEgMTAyNCwxODkgMTAyNiwxODggMTAyNywxODUgMTAzMywxODggMTAzOCwxOTMgMTA0MCwxOTEgMTA0MiwxOTcgMTA0NiwxOTEgMTA0OSwxOTQgMTA1MiwxOTMgMTA1NSwxODUgMTA2MCwxNzkgMTA2NSwxODggMTA2NywxOTEgMTA2OCwxODggMTA3MCwxOTEgMTA3MywxOTggMTA3NiwxOTMgMTA4MCwxODUgMTA4MSwxNzggMTA4MywxODQgMTA4NywxODkgMTA5MCwxOTEgMTA5MiwyMDAgMTA5MywxOTkgMTA5NSwxOTYgMTA5NywyMDUgMTEwMCwxOTggMTEwNCwxOTAgMTEwNiwxODEgMTEwOSwxODYgMTExMCwxODQgMTExMSwxODkgMTExNSwxODcgMTEyMCwxODQgMTEyMiwxNzcgMTEyNSwxNzYgMTEzMCwxODAgMTEzNSwxODEgMTEzNywxODUgMTEzOSwxNzggMTE0MCwxNzUgMTE0MSwxODEgMTE0NCwxNzQgMTE0NywxNzggMTE0OSwxNzggMTE1MiwxODkgMTE1NywxODQgMTE2MiwxOTYgMTE2MywxOTcgMTE2NCwxOTkgMTE2OCwxOTIgMTE3MiwxOTggMTE3NCwyMDMgMTE3NywxOTAgMTE4MCwxOTAgMTE4NCwxODYgMTE4NywxOTEgMTE4OSwxODUgMTE5MywxODggMTE5NiwxNzYgMTE5NywxNzQgMTE5OCwxNjMgMTIwMywxNjggMTIwOCwxNTcgMTIwOSwxNjYgMTIxMSwxNTUgMTIxNSwxNTUgMTIxOSwxNTIgMTIyMiwxNDQgMTIyNSwxNDkgMTIyOCwxMzkgMTIzMSwxMzggMTIzNSwxMzMgMTIzOSwxMzUgMTI0MywxMzEgMTI0NiwxMjkgMTI0OSwxMjEgMTI1MiwxMzAgMTI1NywxMjkgMTI2MiwxMzkgMTI2NSwxNDEgMTI2OCwxNDkgMTI2OSwxNTAgMTI3MCwxNDkgMTI3MiwxNDEgMTI3NSwxNDUgMTI3OCwxNDYgMTI4MSwxMzcgMTI4NCwxMzggMTI4NywxMzggMTI4OSwxMzQgMTI5MSwxNDggMTI5NCwxMzggMTI5NywxMjQgMTMwMCwxMjIgMTMwMiwxMTggMTMwOSwxMTkgMTMxNSwxMjEgMTMxOCwxMTQgMTMyMSwxMTAgMTMyNiwxMTIgMTMyOCwxMTUgMTMzMSwxMDkgMTMzNCwxMDcgMTMzNiwxMTUgMTMzOSwxMTAgMTM0MSwxMTkgMTM0MywxMTkgMTM0NiwxMjIgMTM1MCwxMTggMTM1MiwxMjMgMTM1MywxMTMgMTM1NiwxMTMgMTM1OSwxMTIgMTM2MywxMTkgMTM2OCwxMTkgMTM2OSwxMDggMTM3MCwxMDYgMTM3MywxMDcgMTM3Nyw5OSAxMzgyLDg3IDEzODgsODMgMTM4OSw4NCAxMzkxLDg2IDEzOTcsOTIgMTQwMyw4MCAxNDA2LDgyIDE0MTAsNjggMTQxMSw3MSAxNDEzLDc1IDE0MTUsNzkgMTQxNyw3MiAxNDIxLDU5IDE0MjUsNTEgMTQyOCw0OSAxNDMxLDQyIDE0MzEsNDQgMTQzMSw0OCAxNDM1LDUxIDE0MzksNDggMTQ0Miw0MCAxNDQ1LDMzIDE0NDcsMjAgMTQ1MCwyMiAxNDUyLDIzIDE0NTQsMjggMTQ1NywyNCAxNDYwLDMxIDE0NjQsNDAgMTQ2OSw0OSAxNDczLDU2IDE0NzcsNTkgMTQ3OCw1OSAxNDc5LDcyIDE0ODMsODAgMTQ4Niw3OSAxNDkyLDc0IDE0OTcsNzIgMTUwMCw2OCAxNTAzLDc1IDE1MDYsNzggMTUwOSw2NyAxNTExLDY0IDE1MTIsNjEgMTUxNiw1OSAxNTIwLDc0IDE1MjMsNzMgMTUyNiw2MiAxNTI4LDU1IDE1MzAsNTEgMTUzMSw1NiAxNTMyLDU4IDE1MzIsNTMgMTUzNSw2MSAxNTQxLDU1IDE1NDgsNTcgMTU1MSw1MCAxNTUzLDU3IDE1NTksNDQgMTU2NSw1NSAxNTcwLDU2IDE1NzUsNjIgMTU3Niw2NCAxNTc3LDYzIDE1NzcsNzMgMTU3Nyw3NiAxNTc5LDc2IDE1ODEsNzUgMTU4NCw3MyAxNTg3LDg2IDE1ODcsODMgMTU4OCw5MSAxNTk0LDgzIDE1OTksODcgMTYwMyw5MCAxNjA2LDgyIDE2MTAsODYgMTYxMyw4MiAxNjE5LDg0IDE2MjQsODggMTYyNiwxMDIgMTYyNywxMDYgMTYzMCwxMDcgMTYzNCwxMDUgMTYzOCwxMTIgMTY0MiwxMTYgMTY0NCwxMDkgMTY0NiwxMDkgMTY0OSwxMDkgMTY1MSwxMDYgMTY1NCwxMTIgMTY1NywxMjAgMTY2MCwxMTkgMTY2MiwxMjUgMTY2NCwxMzEgMTY2NiwxMjUgMTY2NiwxMjkgMTY2NSwxMjUgMTY3MCwxMzIgMTY3NSwxMzIgMTY3OSwxMzMgMTY4MywxMjEgMTY4OCwxMjQgMTY5MywxMTIgMTY5NywxMjIgMTcwMSwxMTcgMTcwNiwxMTYgMTcxMCwxMTIgMTcxMSwxMTUgMTcxMSwxMTcgMTcxMywxMTkgMTcxNCwxMjEgMTcxOCwxMjIgMTcyMywxMjggMTcyMywxMjYgMTcyNCwxMjYgMTcyOSwxMzAgMTczNCwxMzkgMTczNywxNTAgMTczOSwxNTQgMTc0NCwxNTAgMTc0OSwxNTAgMTc1MSwxNTEgMTc1MywxNTkgMTc1NywxNTMgMTc1OSwxNTYgMTc2MCwxNzAgMTc2MSwxNzcgMTc2NCwxNzYgMTc2NywxNzYgMTc2OCwxNzkgMTc2OSwxNzYgMTc3MywxNzkgMTc3NywxNzMgMTc3OSwxNzQgMTc4MSwxNzggMTc4MywxNzkgMTc4NSwxNzIgMTc4OSwxNjIgMTc5MiwxNjUgMTc5NSwxNjQgMTc5OSwxNjIgMTgwMywxNjUgMTgwNywxNjMgMTgwOSwxNTkgMTgxMCwxNTQgMTgxNSwxNjcgMTgyMCwxNjkgMTgyMywxNzIgMTgyNiwxNzYgMTgyOCwxNzMgMTgyOSwxODAgMTgzNSwxNzAgMTg0MSwxNzUgMTg0MywxNzAgMTg0NiwxNzggMTg1MCwxNjQgMTg1NSwxNjkgMTg2MCwxNTMgMTg2NiwxNTEgMTg2OSwxNDggMTg3MCwxMzMgMTg3MywxMzMgMTg3NywxMzEgMTg3OCwxMzAgMTg3OCwxMjcgMTg4MCwxMzYgMTg4MSwxMzMgMTg4NCwxMjUgMTg4OCwxMjIgMTg4OSwxMTkgMTg5MSwxMDYgMTg5NywxMDIgMTkwMywxMTAgMTkwNCwxMDEgMTkwNiwxMDEgMTkxMCwxMDQgMTkxNSwxMDIgMTkyMSw5NyAxOTI3LDk4IDE5MjksMTAzIDE5MzEsMTE1IDE5MzMsMTE3IDE5MzUsMTEyIDE5MzgsMTIzIDE5NDEsMTEyIDE5NDcsMTA5IDE5NTMsMTAxIDE5NTUsMTEzIDE5NTcsMTE3IDE5NjEsMTEwIDE5NjQsMTA5IDE5NjUsOTcgMTk2Niw5OSAxOTcwLDg5IDE5NzUsODkgMTk3Nyw5OSAxOTc4LDk0IDE5ODAsMTAzIDE5ODIsMTAzIDE5ODQsMTA2IDE5ODcsMTA0IDE5ODksMTE3IDE5OTIsMTE5IDE5OTQsMTEzIDE5OTUsMTA4IDE5OTgsMTEzIDIwMDEsMTE2IDIwMDMsMTI0IDIwMDYsMTIyIDIwMTEsMTI2IDIwMTYsMTMwIDIwMTgsMTM1IDIwMjEsMTM1IDIwMjQsMTI5IDIwMjgsMTM5IDIwMzAsMTQ4IDIwMzIsMTUxIDIwMzcsMTQ1IDIwNDEsMTQ0IDIwNDQsMTQ4IDIwNDYsMTQ3IDIwNDksMTQxIDIwNTMsMTQ1IDIwNTYsMTMzIDIwNjAsMTM5IDIwNjMsMTI3IDIwNjcsMTI0IDIwNzAsMTIzIDIwNzIsMTE2IDIwNzUsMTI1IDIwNzcsMTIyIDIwODAsMTI0IDIwODIsMTI5IDIwODQsMTE5IDIwODcsMTIwIDIwODgsMTI2IDIwOTAsMTIwIDIwOTQsMTIxIDIwOTksMTI1IDIxMDAsMTIxIDIxMDAsMTMxIDIxMDUsMTMzIDIxMTAsMTIzIDIxMTIsMTMwIDIxMTMsMTMzIDIxMTksMTI4IDIxMjQsMTM0IDIxMzAsMTMxIDIxMzUsMTI5IDIxMzgsMTM2IDIxNDAsMTQyIDIxNDMsMTQxIDIxNDUsMTQ4IDIxNDgsMTUwIDIxNTIsMTQ3IDIxNTQsMTQ3IDIxNTYsMTUwIDIxNTksMTQ4IDIxNjIsMTQ1IDIxNjUsMTU0IDIxNjgsMTQ4IDIxNzIsMTYwIDIxNzYsMTUyIDIxNzksMTU3IDIxODIsMTUzIDIxODcsMTU2IDIxOTEsMTYwIDIxOTIsMTYwIDIxOTIsMTUzIDIxOTQsMTQwIDIxOTYsMTM3IDIxOTgsMTM1IDIxOTksMTQxIDIyMDEsMTQyIDIyMDIsMTM0IDIyMDQsMTM4IDIyMDYsMTM3IDIyMTAsMTMyIDIyMTUsMTMzIDIyMjAsMTIyIDIyMjUsMTE0IDIyMjgsMTA1IDIyMzEsMTA0IDIyMzgsMTAxIDIyNDUsOTkgMjI0OCw5NSAyMjQ4LDEwMyAyMjUyLDk3IDIyNTUsMTEwIDIyNTYsMTAwIDIyNTcsOTQgMjI1OCw5MSAyMjYwLDg5IDIyNjEsOTIgMjI2Miw5OCAyMjY3LDkzIDIyNzIsOTUgMjI3Myw5NyAyMjc0LDkwIDIyNzksODQgMjI4NCw4NiAyMjg2LDgzIDIyODgsOTYgMjI5Myw5MSAyMjk3LDk4IDIzMDEsMTAzIDIzMDQsMTE2IDIzMDYsMTEyIDIzMDgsMTA2IDIzMTEsOTQgMjMxNSw5NyAyMzE4LDk2IDIzMjEsOTMgMjMyNSwxMDcgMjMyOSwxMDEgMjMzMiwxMTMgMjMzNSwxMTYgMjMzOSwxMTggMjM0NCwxMDcgMjM0OSwxMTUgMjM1NCwxMjMgMjM1NiwxMTkgMjM1NiwxMTkgMjM1OCwxMTkgMjM2MCwxMDMgMjM2MywxMDUgMjM2NSwxMDMgMjM2NywxMDMgMjM2OCw5OCAyMzcyLDk3IDIzNzUsMTA3IDIzNzksMTAyIDIzODMsMTAwIDIzODUsOTEgMjM4Nyw5NSAyMzkyLDEwMiAyMzk2LDEwMiAyNDAwLDExMCAyNDAwLDEyMiBMMjQwMCwyMjBaTTc5MCwxMjYgNzg2LDEyOSA3ODQsMTMyIDc4MSwxMzAgNzc3LDEyOCA3NzQsMTI1IDc3OCwxMjQgNzg0LDEyMyA3ODcsMTI0Wk05NTcsMTA5IDk1MSwxMTIgOTQ5LDExMyA5NDUsMTEyIDk0NCwxMTEgOTM5LDEwNyA5NDUsMTA0IDk0OSwxMDMgOTU1LDEwNlpNMTMzMyw5NCAxMzMyLDk2IDEzMjksOTYgMTMyNiw5NiAxMzI0LDk1IDEzMjYsOTMgMTMyOCw5MSAxMzMwLDkxIDEzMzEsOTJaTTE4NzQsMTE5IDE4NjksMTIxIDE4NjcsMTIzIDE4NjQsMTIyIDE4NjIsMTIxIDE4NjMsMTE4IDE4NjIsMTE1IDE4NjcsMTE1IDE4NjksMTE4Wk01MzUsMTEwIDUzMywxMTIgNTI5LDExMyA1MjYsMTEzIDUyMSwxMTEgNTI1LDExMCA1MjYsMTA3IDUyOSwxMDggNTMxLDEwOFpNMTM2NCw4OSAxMzY1LDkxIDEzNjMsOTEgMTM2MCw5MSAxMzYwLDkwIDEzNTksODggMTM2MCw4OCAxMzYyLDg3IDEzNjUsODhaTTE0MzMsMzggMTQyNiw0MCAxNDIzLDQyIDE0MTksNDMgMTQxNywzOSAxNDExLDM2IDE0MTYsMzQgMTQyNCwzMyAxNDMwLDM0Wk0xNTg1LDYxIDE1ODQsNjMgMTU3OSw2NCAxNTc0LDY0IDE1NzMsNjIgMTU3Miw2MCAxNTc2LDU5IDE1NzksNTcgMTU4MSw1OVpNNjUwLDEwNCA2NTIsMTA2IDY0NiwxMDkgNjQxLDEwOSA2MzQsMTA1IDY0MSwxMDIgNjQzLDk5IDY0Niw5OCA2NTMsMTAwWk0xNzU1LDE0MSAxNzU3LDE0NCAxNzUxLDE0NyAxNzQ1LDE0NCAxNzQwLDE0MiAxNzQxLDEzOSAxNzQ0LDEzOCAxNzUwLDEzNCAxNzU4LDEzOFpNMTEyOCwxNTUgMTEyOCwxNTcgMTEyNSwxNTcgMTEyMywxNTcgMTEyMywxNTYgMTEyMSwxNTUgMTEyMywxNTMgMTEyNiwxNTQgMTEyOCwxNTVaTTk5MSwxNDIgOTkxLDE0MyA5ODgsMTQ1IDk4MywxNDQgOTc5LDE0MyA5ODMsMTQxIDk4NSwxNDAgOTg4LDEzOCA5OTEsMTQwWk0xMzI5LDkxIDEzMjcsOTMgMTMyNCw5MyAxMzIwLDkzIDEzMTcsOTIgMTMxNyw5MCAxMzIwLDg4IDEzMjQsODcgMTMyNiw4OVpNNDc1LDg5IDQ3Miw5MiA0NjksOTQgNDY0LDkzIDQ2NCw5MSA0NjAsODggNDY1LDg3IDQ2OSw4NSA0NzMsODZaTTM0MSw3OCAzMzYsODEgMzMxLDg0IDMyNSw4MyAzMjUsODAgMzIyLDc2IDMyNiw3MyAzMzEsNzIgMzM1LDc1Wk0xNTY2LDM3IDE1NjcsMzkgMTU2NCwzOSAxNTYxLDQwIDE1NjAsMzggMTU2MSwzNiAxNTYxLDM0IDE1NjQsMzQgMTU2OCwzNVonLz48L3N2Zz4=");
+  --torn: clamp(3.5rem, 9vw, 10rem);
+  --color-bg: var(--paper); --color-surface: #fbf7ee; --color-surface-strong: #e9dfcb;
+  --color-text: var(--ink); --color-text-muted: #4a5277; --color-border: #d9cfb9; --color-border-control: #757b98;
+  --color-accent-soft: #e6e4e6; --color-focus: var(--blue-600);
+  background: var(--color-bg); color: var(--color-text);
+}
+[data-theme="dark"] .ruta {
+  --paper: #0b1233; --ink: #f4eddf; --king: #17296f;
+  --color-surface: #141d49; --color-surface-strong: #1c2759;
+  --color-text-muted: #b3bbda; --color-border: #2a3668; --color-border-control: #7682b0;
+  --color-accent-soft: #1c2759; --color-focus: var(--blue-300);
+}
+.ruta .btn { border-radius: 99px; }
+.ruta main { overflow-x: clip; }
+.serif { font: italic 400 clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem) / 1.3 var(--font-serif); letter-spacing: -0.01em; }
+
+/* Barra: el punto coral avanza sobre la línea a medida que se baja */
+.ruta .navbar { border: 0; background: var(--paper); }
+.ruta .navbar__in { gap: var(--space-4); padding-left: var(--space-gutter); }
+.ruta .navbar__name { font-weight: var(--weight-bold); }
+.ruta .navbar__menu { position: relative; gap: var(--space-6); }
+.ruta .navbar__menu a { padding-inline: 0; }
+.ruta .navbar__menu a::after { display: none; }
+.ruta .navbar__menu a[aria-current] { color: var(--color-text); text-decoration: none; }
+.navbar__end { display: flex; align-items: center; align-self: stretch; margin-left: auto; }
+.ruta .navbar__name { margin-inline-end: var(--space-6); }
+.navbar__cv { display: inline-flex; align-items: center; align-self: stretch; margin-left: var(--space-3); padding-inline: 1.5rem; background: var(--coral-500); color: var(--neutral-950); font-size: 0.9375rem; font-weight: var(--weight-bold); text-decoration: none; transition: background-color var(--duration-fast); }
+.navbar__cv span { white-space: pre; }
+.navbar__cv svg { margin-left: var(--space-2); width: 1rem; height: 1rem; transition: transform var(--duration-medium) var(--ease-spring); }
+.navbar__cv:hover { background: var(--coral-400); }
+.navbar__cv:hover svg { transform: translateY(2px); }
+.navbar__cv:focus-visible { outline-offset: -4px; outline-color: var(--neutral-950); }
+.way-line { position: absolute; inset: auto 0 0; height: 2px; pointer-events: none; }
+.way-line::before { content: ""; position: absolute; inset: 0; background: var(--color-accent-text); transform: scaleX(var(--p, 0)); transform-origin: left; }
+.way-line::after { content: ""; position: absolute; left: calc(var(--p, 0) * (100% - 0.75rem)); top: -5px; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--color-dot); }
+@container navbar (max-width: 48rem) {
+  .navbar__cv span { display: none; }
+  .navbar__cv { padding-inline: 1.125rem; }
+  .ruta .navbar__toggle { display: inline-flex; margin: 0; }
+  .ruta .navbar__menu { position: absolute; inset: 100% 0 auto; display: none; gap: 0; padding: var(--space-2) var(--space-gutter) var(--space-6); background: var(--paper); border: 0; }
+  .ruta .navbar__menu.is-open { display: grid; }
+  .ruta .navbar__menu a { min-height: 3rem; font-size: var(--text-base); }
+}
+
+/* El recorrido */
+.drive { position: relative; background: #1f3a9e; }
+.drive__stage { position: relative; }
+.drive__poster, .drive__poster img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.drive__poster { height: calc(100svh - var(--header-height)); min-height: 30rem; }
+.drive__canvas { display: none; }
+[data-theme="light"] .drive__poster--night, [data-theme="dark"] .drive__poster--day { display: none; }
+.drive__title { position: absolute; inset: clamp(1.25rem, 5svh, 4rem) 0 auto; display: grid; justify-items: center; gap: var(--space-3); padding-inline: var(--space-gutter); color: var(--cream); text-align: center; }
+.drive__title h1, .end h2 { max-width: 13em; font-size: clamp(2.375rem, min(4.9vw, 9svh), 5rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.045em; text-wrap: balance; }
+
+.stop__card { display: grid; gap: var(--space-3); justify-items: start; width: min(100%, 25rem); padding: clamp(1.25rem, 1rem + 1vw, 1.75rem); border-radius: 1.25rem; background: var(--paper); color: var(--color-text); }
+.stop__card p:not(.stop__tag) { line-height: 1.5; text-wrap: pretty; }
+.stop__tag { font-size: var(--text-sm); color: var(--color-text-muted); }
+.stop__title { margin-top: calc(-1 * var(--space-2)); font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+.stop__card .btn { margin-top: var(--space-1); }
+
+@media (min-aspect-ratio: 4/5) { .stop--intro .stop__card { width: 17rem; } }
+
+/* Sin JavaScript o con movimiento reducido: las paradas quedan una debajo de otra, con su imagen */
+.drive:not(.is-live) .stop { display: grid; gap: var(--space-6); align-items: center; max-width: 72rem; margin-inline: auto; padding: clamp(1.5rem, 4vw, 3rem) var(--space-gutter); }
+.drive:not(.is-live) .stop--intro { justify-items: center; }
+.drive:not(.is-live) .stop:last-child { padding-bottom: calc(var(--torn) + 3rem); }
+.stop__img { width: 100%; border-radius: 1.25rem; }
+@media (min-width: 52rem) { .drive:not(.is-live) .stop:not(.stop--intro) { grid-template-columns: 1.4fr 1fr; } }
+
+/* En vivo: el escenario queda fijo mientras se recorre */
+.drive.is-live { height: 760svh; }
+.is-live .drive__stage { position: sticky; top: var(--header-height); height: calc(100svh - var(--header-height)); overflow: hidden; }
+.is-live .drive__poster { position: absolute; inset: 0; height: 100%; min-height: 0; }
+.is-live .drive__canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.is-live .stop__img { display: none; }
+.is-live .drive__title { transition: opacity var(--duration-medium), translate var(--duration-base) var(--ease-out), visibility var(--duration-medium); }
+.is-live .drive__title.is-off { opacity: 0; translate: 0 -3rem; visibility: hidden; }
+.is-live .stop { position: absolute; bottom: clamp(1rem, 4svh, 2.5rem); width: min(25rem, calc(100% - 2 * var(--space-4))); opacity: 0; visibility: hidden; translate: 0 2.5rem; rotate: 1.5deg; transition: opacity var(--duration-medium), translate var(--duration-base) var(--ease-spring), rotate var(--duration-base) var(--ease-spring), visibility var(--duration-medium); }
+.is-live .stop--left { left: var(--space-gutter); rotate: -1.5deg; }
+.is-live .stop--right { right: var(--space-gutter); }
+.is-live .stop.is-on { opacity: 1; visibility: visible; translate: 0; rotate: 0deg; }
+/* En vertical: el paisaje arriba y una hoja rasgada fija abajo, para que la ficha no tape la carretera */
+@media (max-aspect-ratio: 4/5) {
+  .drive { --panel: clamp(14.5rem, 11.5rem + 9vw, 18rem); }
+  .is-live .drive__poster, .is-live .drive__canvas { height: calc(100% - var(--panel) + 1.5rem); }
+  .drive__poster img { object-position: 50% 57%; }
+  .is-live .drive__stage::before { content: ""; position: absolute; z-index: 1; inset: auto 0 0; height: var(--panel); background: var(--paper); }
+  .is-live .drive__stage::after { content: ""; position: absolute; z-index: 1; inset: auto 0 calc(var(--panel) - 1px); height: 3rem; background: var(--paper); -webkit-mask: var(--rasgado) 30% 100% / 60rem 100% no-repeat; mask: var(--rasgado) 30% 100% / 60rem 100% no-repeat; }
+  .is-live .stop { z-index: 2; inset: auto 0 0; display: grid; justify-items: center; width: auto; height: var(--panel); rotate: none; translate: 0 1rem; }
+  .is-live .stop__card { align-content: start; gap: var(--space-2); width: min(100%, 34rem); padding: var(--space-2) var(--space-gutter); background: none; border-radius: 0; }
+  .drive__title { inset-block-start: clamp(0.75rem, 2.6svh, 2.5rem); gap: var(--space-1); }
+  .drive__title h1 { max-width: none; font-size: clamp(1.625rem, 8.8vw, 4.25rem); }
+}
+
+/* Hojas de papel: borde rasgado, grano y curvas de nivel */
+.sheet { position: relative; z-index: 1; background: var(--sheet); color: var(--color-text); scroll-margin-top: var(--header-height); }
+.sheet--paper { --sheet: var(--paper); }
+.sheet--king {
+  --sheet: var(--king);
+  --color-text: var(--cream); --color-text-muted: #cbd5f5; --color-border-control: #8fa3e4; --color-accent-text: #ffc9bb; --color-focus: var(--cream); --color-accent-soft: #2c48ad;
+}
+.sheet::before, .sheet::after { content: ""; position: absolute; inset: calc(1px - var(--torn)) 0 auto; height: var(--torn); background: var(--sheet); -webkit-mask: var(--rasgado) 50% 100% / max(100%, 60rem) 100% no-repeat; mask: var(--rasgado) 50% 100% / max(100%, 60rem) 100% no-repeat; pointer-events: none; }
+/* La fibra clara del papel que asoma en el borde */
+.sheet::before { translate: 6px -5px; background: color-mix(in srgb, var(--sheet) 70%, #fff); }
+.sheet--flip::before, .sheet--flip::after { scale: -1 1; }
+.sheet > .container { position: relative; padding-block: clamp(4rem, 3rem + 5vw, 8rem) calc(var(--torn) + clamp(4rem, 3rem + 5vw, 8rem)); }
+.sheet > .container::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw) auto; height: min(56rem, 100%); background: url("../img/ruta/curvas.svg") 50% 0 / max(100%, 60rem) auto no-repeat; opacity: 0.32; pointer-events: none; }
+.sheet > .container > * { position: relative; }
+.sheet--king > .container { padding-bottom: clamp(3rem, 2rem + 3vw, 5rem); }
+
+.saying { position: relative; display: grid; justify-items: center; gap: var(--space-4); padding-block: clamp(7rem, 10vw, 9rem); text-align: center; }
+.saying__text { max-width: 14em; font-size: clamp(2rem, 1.3rem + 3.2vw, 4.25rem); font-weight: 700; line-height: 1; letter-spacing: -0.042em; text-wrap: balance; }
+.floats { position: absolute; inset: 0; pointer-events: none; }
+.floats img { position: absolute; width: var(--w); height: auto; rotate: var(--r, 0deg); pointer-events: auto; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 1.25rem 1.25rem rgb(18 33 92 / 0.22)); transition: translate var(--duration-slow) var(--ease-spring), scale var(--duration-medium) var(--ease-spring), rotate var(--duration-medium) var(--ease-spring); }
+.floats img:nth-child(1) { --w: clamp(6.5rem, 17vw, 15rem); --k: 5rem; left: -1%; top: -1%; }
+.floats img:nth-child(2) { --w: clamp(6.5rem, 16vw, 14rem); --k: 9rem; right: 0; top: 2%; }
+.floats img:nth-child(3) { --w: clamp(4.25rem, 10vw, 9rem); --k: 7rem; left: 5%; bottom: -2%; }
+.floats img:nth-child(4) { --w: clamp(5rem, 11vw, 9.5rem); --k: 4rem; --r: -9deg; right: 6%; bottom: 3%; }
+.floats .is-held { z-index: 2; scale: 1.1; cursor: grabbing; transition: scale var(--duration-medium) var(--ease-spring); }
+@media (hover: hover) { .floats img:not(.is-held):hover { scale: 1.06; rotate: 5deg; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) { .floats img { animation: float linear both; animation-timeline: view(); animation-range: cover; } }
+}
+@keyframes float { from { transform: translateY(var(--k)); } to { transform: translateY(calc(-1 * var(--k))); } }
+
+.ways { display: grid; gap: var(--space-12) clamp(2rem, 5vw, 5rem); margin-top: clamp(4.5rem, 6vw, 6rem); }
+.way { display: grid; gap: var(--space-2); align-content: start; }
+.way img { width: auto; height: 7.5rem; margin-bottom: var(--space-4); justify-self: start; filter: drop-shadow(0 1rem 1rem rgb(18 33 92 / 0.22)); }
+.way .h2, .award .h1 { font-weight: 700; letter-spacing: -0.03em; }
+@media (min-width: 52rem) { .ways { grid-template-columns: repeat(3, 1fr); } .way img { height: 9.5rem; } .way:nth-child(2) { margin-top: 4rem; } .way:nth-child(3) { margin-top: 8rem; } }
+
+.me { display: grid; gap: clamp(3.5rem, 7vw, 6rem) clamp(2rem, 6vw, 6rem); }
+.me__story { display: grid; gap: var(--space-6); align-content: start; }
+.me .story { grid-template-columns: none; }
+.me .story__text { max-width: 24ch; font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2.625rem); font-weight: 600; line-height: 1.28; letter-spacing: -0.03em; }
+.trip { position: relative; display: grid; grid-auto-rows: 1fr; margin: 0; padding: 0; list-style: none; }
+.trip__road { position: absolute; inset: 0 auto 0 0; width: 5rem; height: 100%; overflow: visible; }
+.trip__road path { fill: none; stroke: var(--cream); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.trip li { position: relative; display: grid; align-content: start; min-height: 9.5rem; padding-left: 7rem; }
+.trip li::before { content: ""; position: absolute; left: 2.5rem; top: 5.33%; width: 1.125rem; height: 1.125rem; margin: 0 0 0 -0.5625rem; border: 3px solid var(--coral-500); border-radius: 50%; background: var(--sheet); }
+.trip li:nth-of-type(3)::before { background: var(--coral-500); }
+.trip .timeline__role { font-size: var(--text-h2); font-weight: 700; line-height: 1.2; letter-spacing: -0.025em; }
+.award { display: grid; gap: var(--space-6) clamp(2rem, 6vw, 6rem); align-items: center; }
+.award__text { display: grid; gap: var(--space-3); }
+.award .h1 { max-width: 13em; font-size: clamp(1.875rem, 1.4rem + 2vw, 3.25rem); line-height: 1.04; }
+@media (min-width: 60rem) { .me { grid-template-columns: 1.1fr 1fr; } .award { grid-column: 1 / -1; grid-template-columns: 1.1fr 1fr; } }
+
+/* El final: se hace de noche; en modo oscuro, amanece */
+.end { --sheet: var(--king); display: grid; min-height: 100svh; background: #0e1844; }
+/* La hoja azul termina rasgada y cuelga sobre el paisaje */
+.end::before, .end::after { z-index: 1; inset: -1px 0 auto; scale: 1 -1; }
+.end::before { translate: 6px 5px; }
+.end__img, .end__img img { width: 100%; height: 100%; }
+.end__img { position: absolute; inset: 0; }
+.end__img img { object-fit: cover; object-position: 50% 100%; }
+[data-theme="light"] .end__img.drive__poster--night, [data-theme="dark"] .end__img.drive__poster--day { display: none; }
+.end__text { position: relative; display: grid; justify-items: center; align-content: start; gap: var(--space-4); padding: calc(var(--torn) + 1.5rem) var(--space-gutter) 50svh; color: var(--cream); text-align: center; }
+.end__mail { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-top: var(--space-2); }
+.btn--light { background: var(--cream); color: #17214f; }
+.btn--light:hover { background: #fff; }
+.btn--line { border-color: currentColor; color: var(--cream); }
+.btn--line:hover { background: rgb(251 245 233 / 0.14); }
+.end :focus-visible { outline-color: var(--cream); }
+.foot { position: relative; z-index: 1; padding-block: var(--space-4); background: var(--paper); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .trip__road path { stroke-dasharray: 1; animation: draw linear both; animation-timeline: view(); animation-range: entry 20% cover 48%; }
+  }
+}
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (max-width: 40rem) { .floats img:nth-child(n) { --k: 2rem; } .saying { padding-block: 9rem; } .drive__title { gap: var(--space-2); } .serif { font-size: 1.1875rem; } }

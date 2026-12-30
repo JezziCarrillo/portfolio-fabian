@@ -70,7 +70,7 @@
 /* Contacto: el punto crece hasta ocupar la franja */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .band--grow { animation: grow linear both; animation-timeline: view(); animation-range: entry 5% entry 75%; }
+    .band--grow { animation: grow linear both; animation-timeline: view(); animation-range: entry 24% entry 88%; }
   }
 }
 @keyframes grow { from { clip-path: circle(2.5rem at 50% 4rem); } to { clip-path: circle(150% at 50% 4rem); } }
