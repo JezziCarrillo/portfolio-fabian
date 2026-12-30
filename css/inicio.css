@@ -110,7 +110,7 @@
 .drive:not(.is-live) :is(.lines, .road) { display: none; }
 
 /* En vivo: el mapa se recorre hacia adelante y cada proyecto crece hasta que llegas */
-.drive.is-live { --foot: 4.5; height: calc(100svh + 2 * 170svh); }
+.drive.is-live { --foot: 4.5; height: calc(100svh + var(--legs, 2) * 170svh); }
 .is-live .drive__stage { position: sticky; top: var(--header-height); height: calc(100svh - var(--header-height)); overflow: clip; }
 .is-live .lines { -webkit-mask: linear-gradient(transparent, #000 38%); mask: linear-gradient(transparent, #000 38%); }
 .is-live .drive__cases { position: absolute; inset: 0; bottom: calc((var(--foot) + 5) * 1rem); }
@@ -123,9 +123,10 @@
 .is-live .case__screen { transform-origin: 50% 100%; pointer-events: auto; cursor: pointer; will-change: transform; }
 .is-live .case.is-on .case__screen { cursor: auto; }
 .is-live .road { position: absolute; z-index: 2; inset: auto 0 0; display: grid; place-items: center; height: calc(var(--foot) * 1rem); padding-inline: var(--space-gutter); background: linear-gradient(transparent, var(--paper) 45%); }
-.is-live .road__names { position: relative; width: min(100%, 30rem); }
-.is-live .road__names::before, .is-live .road__names::after { content: ""; position: absolute; inset: 0 0 auto; height: 2px; border-radius: 2px; background: var(--color-border); }
-.is-live .road__names::after { background: var(--color-dot); scale: var(--done, 0) 1; transform-origin: 0 50%; }
+.is-live .road__names { position: relative; width: fit-content; min-width: min(100%, 30rem); max-width: 100%; gap: var(--space-8); overflow-x: auto; scrollbar-width: none; }
+.is-live .road { grid-template-columns: minmax(0, 1fr); }
+.is-live .road::before, .is-live .road::after { content: ""; position: absolute; top: 0.875rem; left: 50%; width: min(100% - 2 * var(--space-gutter), 30rem); margin-left: calc(min(100% - 2 * var(--space-gutter), 30rem) / -2); height: 2px; border-radius: 2px; background: var(--color-border); }
+.is-live .road::after { background: var(--color-dot); scale: var(--done, 0) 1; transform-origin: 0 50%; }
 @media (max-width: 51.99rem) {
   .is-live .case { grid-template-rows: auto minmax(0, 1fr); align-content: start; gap: var(--space-6); padding-top: var(--space-6); }
   .is-live .case__text { --air-s: 0.5rem; --air-m: 0.875rem; --air-l: 1.25rem; }

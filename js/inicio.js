@@ -137,6 +137,8 @@
   const canvas = drive.querySelector('.lines');
   const ctx = canvas.getContext('2d');
   drive.classList.add('is-live');
+  // El largo del recorrido sale de cuántos proyectos hay en la página
+  drive.style.setProperty('--legs', cases.length - 1);
   const LAST = cases.length - 1, REST = 0.16, GAP = 46, NEAR = 10, FAR = 74, WIDE = 46, RISE = 0.42;
   const head = () => document.querySelector('.navbar').offsetHeight;
   const length = () => drive.offsetHeight - (innerHeight - head());
@@ -144,7 +146,7 @@
   const ease = (f) => f * f * (3 - 2 * f);
 
   // El camino: serpentea entre paradas y pasa por cada una
-  const stopX = [0, -3, -1.5];
+  const stopX = cases.map((_, n) => (n ? (n % 2 ? -3 : -1.5) : 0));
   const trail = (z) => {
     const n = clamp(z / GAP, 0, LAST), i = Math.min(Math.floor(n), LAST - 1), f = ease(n - i);
     return stopX[i] + (stopX[i + 1] - stopX[i]) * f + 4.2 * Math.sin((z / GAP) * Math.PI * 2);
@@ -263,7 +265,10 @@
       c.classList.toggle('is-on', show > 0.02);
     });
     const now = Math.round(pos);
-    if (now !== near) { near = now; names.forEach((a, n) => (n === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); }
+    if (now !== near) { near = now; names.forEach((a, n) => (n === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+      const row = names[now].closest('ol'), li = names[now].parentElement;
+      row.scrollTo({ left: li.offsetLeft - (row.clientWidth - li.offsetWidth) / 2, behavior: 'smooth' });
+    }
     drive.style.setProperty('--tx', (sway * 13).toFixed(2));
     drive.style.setProperty('--ty', (nod * -9).toFixed(2));
     drive.style.setProperty('--done', (pos / LAST).toFixed(4));
