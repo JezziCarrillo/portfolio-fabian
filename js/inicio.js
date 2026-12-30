@@ -39,6 +39,17 @@
 
   if (calm.matches) return;
 
+  // ---------- Casos: el dispositivo de la portada se inclina con el cursor
+  const opener = document.querySelector('.opener');
+  if (opener) {
+    opener.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      opener.style.setProperty('--tx', ((e.clientX / innerWidth - 0.5) * 20).toFixed(1));
+      opener.style.setProperty('--ty', ((0.5 - e.clientY / innerHeight) * 10).toFixed(1));
+    });
+    return;
+  }
+
   // ---------- Curvas de nivel: un relieve suave dibujado en vivo. Las colinas (hills) lo levantan donde se necesita
   const seed = Array.from({ length: 4096 }, (_, i) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); });
   const lean = (i, k, x, y) => { const a = seed[(i & 63) + (k & 63) * 64] * Math.PI * 2; return Math.cos(a) * x + Math.sin(a) * y; };
@@ -129,7 +140,7 @@
   land.fit();
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !frame) { before = performance.now(); frame = requestAnimationFrame(roam); } }).observe(hero);
 
-  // ---------- Proyectos: un recorrido hacia adelante sobre el relieve. Al bajar avanza el punto,
+  // ---------- Proyectos: un recorrido hacia adelante sobre el relieve. Al bajar avanza el carrito,
   // el siguiente proyecto se ve a lo lejos y crece hasta que llegas
   const drive = document.querySelector('.drive');
   const cases = [...drive.querySelectorAll('.case')];
@@ -242,10 +253,52 @@
       ctx.lineWidth = Math.max(1, (3 * NEAR) / d); ctx.strokeStyle = edge; ctx.stroke();
     };
     cases.forEach((_, n) => mark(trail(n * GAP), n * GAP, 24, tone.paper, `rgb(${tone.ink})`));
-    ctx.fillStyle = tone.dot;
-    ctx.beginPath();
-    ctx.arc(px(trail(here), NEAR), py(0, NEAR) - 9, 13, 0, 7);
-    ctx.fill();
+    // El carrito: un sedán azul de tres volúmenes que gira con el camino y salta apenas al andar
+    const yaw = Math.atan2(trail(here + 0.6) - trail(here - 0.6), 1.2), sin = Math.sin(yaw), cos = Math.cos(yaw), hop = 0.022 * moving * Math.sin(here * 5);
+    const at3 = (...v) => { const [x, y, z] = v.map((n) => n * 0.86), d = NEAR + z * cos - x * sin; return [px(trail(here) + x * cos + z * sin, d), py(y + hop, d)]; };
+    const face = (pts, color) => {
+      const q = pts.map((v) => at3(...v));
+      // Solo se pintan las caras que miran hacia ti
+      if (q.reduce((s, [x, y], n) => { const [u, v] = q[(n + 1) % q.length]; return s + x * v - u * y; }, 0) >= 0) return;
+      ctx.beginPath();
+      q.forEach(([x, y], n) => (n ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+      ctx.closePath();
+      ctx.fillStyle = ctx.strokeStyle = color;
+      ctx.lineJoin = 'round'; ctx.lineWidth = unit * 0.045;
+      ctx.fill(); ctx.stroke();
+    };
+    // w0/w1: ancho abajo y arriba; b0/f0 y b1/f1: atrás y adelante, abajo y arriba
+    const box = (x, y0, y1, w0, w1, b0, f0, b1, f1, [back, side, roof]) => {
+      const A = [x - w0, y0, b0], B = [x + w0, y0, b0], C = [x + w0, y0, f0], D = [x - w0, y0, f0], E = [x - w1, y1, b1], F = [x + w1, y1, b1], G = [x + w1, y1, f1], I = [x - w1, y1, f1];
+      face([D, A, E, I], side); face([B, C, G, F], side); face([A, B, F, E], back); face([E, F, G, I], roof);
+    };
+    const [gx, gy] = at3(0, 0, 0), wheel = ['#17181b', '#24262c', '#2e3037'];
+    ctx.fillStyle = 'rgb(18 20 28 / 0.22)';
+    ctx.beginPath(); ctx.ellipse(gx, gy + 2, unit * 0.6, unit * 0.26, 0, 0, 7); ctx.fill();
+    // Una pieza sobre una cara: u y v van de 0 a 1 entre sus esquinas
+    const patch = ([a, b, c, d], u0, u1, v0, v1, color) => {
+      const at = (u, v) => a.map((_, i) => (a[i] * (1 - u) + b[i] * u) * (1 - v) + (d[i] * (1 - u) + c[i] * u) * v);
+      face([at(u0, v0), at(u1, v0), at(u1, v1), at(u0, v1)], color);
+    };
+    const paint = ['#2b46ac', '#3451bd', '#5876da'], glass = '#1b2130', tire = '#17181b';
+    [0.52, -0.5].forEach((z) => [-0.29, 0.29].forEach((x) => box(x, 0, 0.24, 0.07, 0.07, z - 0.1, z + 0.1, z - 0.13, z + 0.13, [tire, tire, tire])));
+    // Carrocería con capó y baúl, y encima la cabina
+    box(0, 0.11, 0.47, 0.37, 0.35, -0.86, 0.86, -0.84, 0.8, paint);
+    box(0, 0.48, 0.78, 0.33, 0.26, -0.5, 0.46, -0.3, 0.16, paint);
+    const tail = [[-0.37, 0.11, -0.86], [0.37, 0.11, -0.86], [0.35, 0.47, -0.84], [-0.35, 0.47, -0.84]];
+    const rear = [[-0.33, 0.48, -0.5], [0.33, 0.48, -0.5], [0.26, 0.78, -0.3], [-0.26, 0.78, -0.3]];
+    patch(rear, 0.1, 0.9, 0.16, 0.84, glass);
+    patch(tail, 0.03, 0.97, 0.03, 0.14, '#1f3488');
+    patch(tail, 0.36, 0.64, 0.36, 0.52, '#f3f1ea');
+    // Luces traseras altas, en las esquinas
+    [[0.03, 0.12], [0.88, 0.97]].forEach(([u0, u1]) => { patch(tail, u0, u1, 0.42, 0.92, '#e2412f'); patch(tail, u0 + 0.02, u1 - 0.02, 0.54, 0.62, '#ffe1b0'); });
+    [-1, 1].forEach((k) => {
+      const order = (q) => (k < 0 ? [q[1], q[0], q[3], q[2]] : q);
+      const cabin = order([[k * 0.33, 0.48, -0.5], [k * 0.33, 0.48, 0.46], [k * 0.26, 0.78, 0.16], [k * 0.26, 0.78, -0.3]]);
+      const m = (u) => (k < 0 ? 1 - u : u);
+      [[0.13, 0.46], [0.52, 0.87]].forEach(([u, v]) => patch(cabin, Math.min(m(u), m(v)), Math.max(m(u), m(v)), 0.16, 0.82, glass));
+      [0.52, -0.5].forEach((z) => [[0.15, tire], [0.075, '#c3c8d2']].forEach(([r, color]) => face(Array.from({ length: 14 }, (_, i) => { const t = (k * i * Math.PI) / 7; return [k * 0.372, 0.15 + r * Math.sin(t), z + r * Math.cos(t)]; }), color)));
+    });
     // Cada pantalla vive en su parada: misma perspectiva que el mapa
     cases.forEach((c, n) => {
       const { shot, text, x, y } = spots[n], d = n * GAP - z0, s = NEAR / d;

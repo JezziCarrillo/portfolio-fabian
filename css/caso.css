@@ -1,36 +1,128 @@
-/* Casos: cada capítulo abre con su frase al centro y sus objetos alrededor */
-.caso .toc--bar { background: var(--paper); }
-.scene--top { min-height: 0; padding-block: 6.5rem 4rem; }
-.scene--top .crumbs { margin-bottom: var(--space-2); }
+/* Casos: la misma hoja blanca del inicio. Cada capítulo abre con su frase al centro y mucho aire;
+   la información se separa con líneas finas, sin tarjetas. Las curvas se quedan en el inicio */
+.caso { --chapter: clamp(5.5rem, 4rem + 7vw, 11rem); --hair: 1px solid var(--color-border); }
+.caso .progress { background: var(--color-dot); }
+
+/* Portada: un color por caso, y el dispositivo se asoma fuera de él */
+.opener { --hero: #46286f; --on: #fff; --soft: #dccdf2; position: relative; background: linear-gradient(var(--hero) calc(100% - 5rem), transparent 0); color: var(--on); --color-focus: var(--on); }
+.caso--elite .opener { --hero: #17140d; --soft: #e6c67a; }
+.caso--mercado-pago .opener { --hero: #c9e9fa; --on: #12202e; --soft: #2d4a60; }
+.caso--cream-sensation .opener { --hero: #f9c6d8; --on: #35131f; --soft: #7a2a48; }
+[data-theme="dark"] .caso--cream-sensation .opener { --hero: #6d2342; --on: #fff; --soft: #fbd3e0; }
+[data-theme="dark"] .caso--elite .opener { --hero: #2b2415; }
+[data-theme="dark"] .caso--mercado-pago .opener { --hero: #0d3a55; --on: #fff; --soft: #bfe3f6; }
+.opener .case { min-height: min(44rem, calc(100svh - var(--header-height))); padding-block: var(--space-12) 0; }
+.opener .case__text { padding-bottom: 7rem; }
+.opener__back { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; color: inherit; font-size: var(--text-sm); text-decoration: none; }
+.opener__back svg { width: 1.125rem; transition: translate var(--duration-medium) var(--ease-out); }
+.opener__back:hover svg { translate: -4px 0; }
+.opener__kind { margin-top: var(--air-l); color: var(--soft); }
+.opener .case__title { font-size: clamp(2.625rem, 1.5rem + 4.2vw, 5rem); line-height: 1; }
+.opener .case__text > .opener__lead { max-width: 24em; font-size: clamp(1.1875rem, 1.1rem + 0.5vw, 1.5rem); line-height: 1.45; }
+.opener .case__screen { align-self: end; }
 .caso .case-cover { overflow: visible; border-radius: 0; aspect-ratio: auto; }
-.caso .case-cover:not(.x) { object-fit: contain; }
-.caso .band { background: none; padding-block: clamp(4.5rem, 3rem + 6vw, 8.5rem); }
-.caso .band.sheet { background: var(--sheet); }
-.caso .band.sheet > .container { padding-block: 0; }
-.caso .band:has(+ .sheet) { padding-bottom: calc(var(--torn) + clamp(4.5rem, 3rem + 6vw, 8.5rem)); }
-.caso .band > .container { position: relative; gap: clamp(2.5rem, 2rem + 3vw, 5rem); }
-.caso .band__head { grid-template-columns: none; justify-items: center; gap: var(--space-4); text-align: center; }
-.caso .band__head .stack { justify-items: center; }
-.caso .band__head .stack > p:not(.five) { max-width: 56ch; }
-.caso .band .floats { inset: 0; height: 30rem; }
-.caso .band .floats img { --k: 2.5rem; display: none; }
-@media (min-width: 60rem) {
-  .caso .band .floats img { display: block; }
-  .caso .band .f1 { --w: clamp(6rem, 10vw, 9.5rem); left: 0; top: -1rem; }
-  .caso .band .f2 { --w: clamp(5rem, 8vw, 7.5rem); right: 0; top: 2rem; }
-  .caso .band.sheet .floats { position: absolute; }
-  .caso .band__head { padding-inline: 11rem; }
-  .scene--top { min-height: 40rem; }
-}
-/* En celular los objetos quedan en una fila pequeña sobre la frase */
-@media (max-width: 59.99rem) {
-  .caso .band .floats { position: static; display: flex; justify-content: center; align-items: center; gap: var(--space-6); height: auto; margin-bottom: -1rem; }
-  .caso .band .floats img { position: static; display: block; width: auto; height: 5rem; animation: none; }
-}
-.caso .panel { border-radius: 1.5rem; }
-.caso .panel:not(.tone-navy) { background: var(--color-surface); }
-.caso .tone-navy { --color-bg: var(--king); --color-text-muted: #c3cdec; }
-.caso .story { justify-content: center; }
-.caso .range__bar { background: linear-gradient(to right, transparent var(--a), var(--line) var(--a) var(--b), transparent var(--b)), var(--color-surface-strong); }
+.caso .screens.case-cover { aspect-ratio: 1.42; }
+.opener .device__body { transition: transform 400ms var(--ease-out); }
+
+/* En breve: quien solo lea esto ya entiende el caso */
+.brief { padding-top: clamp(4.5rem, 3rem + 6vw, 8.5rem); }
+.brief > .container { display: grid; gap: clamp(3rem, 2rem + 4vw, 6rem); }
+.brief__lead { max-width: 34em; font-size: clamp(1.375rem, 1.05rem + 1.4vw, 2.25rem); font-weight: 500; line-height: 1.35; letter-spacing: -0.028em; color: var(--color-text-muted); text-wrap: pretty; }
+.brief__lead strong { font-weight: 700; color: var(--ink); }
+.brief__facts { display: grid; gap: var(--space-8) clamp(2rem, 4vw, 4rem); margin: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+.brief__facts > div { display: grid; gap: var(--space-2); align-content: start; padding-top: var(--space-6); border-top: var(--hair); }
+.brief__facts dt { color: var(--color-text-muted); font-size: var(--text-sm); }
+.brief__facts dd { margin: 0; line-height: 1.5; }
+
+.caso .band { padding-block: var(--chapter) 0; background: none; }
+.caso .band > .container { gap: clamp(3rem, 2.2rem + 3.4vw, 6rem); }
+.caso .band__head { grid-template-columns: none; justify-items: center; gap: 0; text-align: center; }
+.caso .band__head .phrase { margin-top: var(--air-s); }
+.caso .band__head .stack { justify-items: center; gap: var(--space-4); margin-top: var(--air-m); }
+.caso .band__head .stack > p:not(.five) { max-width: 54ch; }
+.caso .five { margin-top: var(--air-m); }
+
+/* Información sin cajas */
+.caso .panel { padding: var(--space-8) 0 0; border-top: var(--hair); border-radius: 0; background: none; }
+.caso :is(.findings, .two, .insight) { gap: var(--space-12) clamp(2.5rem, 5vw, 5rem); }
+.caso .finding { gap: var(--space-8); }
+.caso .finding > div { gap: var(--air-s); }
+.caso .finding > div + div { padding-top: 0; border-top: 0; }
+.caso .finding__out { font-size: 1.25rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; }
+.caso .insight__table { padding-top: 0; border-top: 0; }
+.caso .scores :is(th, td) { padding-block: var(--space-4); }
+.caso .scores__bar { background: linear-gradient(to right, var(--ink) calc(var(--v) * 20%), var(--color-surface-strong) 0); }
+.caso figcaption { margin-top: var(--space-6); }
+.caso .insight__who { align-content: start; padding-top: var(--space-4); }
+.caso .range { gap: var(--space-3) var(--space-4); }
+.caso .task { gap: var(--space-8); }
+.caso .range__bar { background: linear-gradient(to right, transparent var(--a), var(--ink) var(--a) var(--b), transparent var(--b)), var(--color-surface-strong); }
 .caso .measure { margin-inline: auto; text-align: center; }
 .caso .small.muted { text-align: center; }
+.caso .story { justify-content: center; }
+.caso .story__text { font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.75rem); font-weight: 600; line-height: 1.5; letter-spacing: -0.02em; }
+
+/* El recorrido se prueba dentro del teléfono */
+.caso .flow__stage { padding: 0 0 var(--space-8); background: none; }
+.phone--flow { --h: min(34rem, 72svh); --ratio: 0.578; --turn: 9; }
+.phone--flow .flow__phone { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+.phone--flow .glass::after { display: none; }
+.caso .flow__steps button { padding-block: var(--space-4); }
+.caso .flow__steps [aria-current] { border-top-color: var(--color-dot); }
+.caso .flow__steps [aria-current] .flow__n { color: inherit; }
+.caso .flow__title { font-weight: 600; }
+
+.caso .gallery__view { background: var(--color-surface-strong); }
+.caso .side { gap: var(--space-12) clamp(3rem, 7vw, 7rem); padding-top: clamp(3rem, 5vw, 5rem); }
+.caso .side .compare { width: min(100%, 19rem); margin-inline: auto; border-radius: 1.5rem; }
+.caso .side .stack { gap: var(--air-m); }
+.caso .side .h2 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem); font-weight: 700; letter-spacing: -0.035em; }
+
+.caso .next { display: block; margin: 0; border: 0; padding-block: var(--chapter) calc(var(--torn) + var(--chapter) * 0.7); }
+@media (max-width: 51.99rem) {
+  .caso .case__screen { --h: 25rem; }
+  .caso .phone--flow { --h: 31rem; }
+}
+
+.phone--pos { --ratio: 0.4517; } .phone--cs { --ratio: 0.4635; }
+
+/* Elite: la curva de la experiencia, con una parada por momento */
+.journey { gap: var(--space-12); }
+.caso .journey { grid-template-columns: minmax(0, 1fr); justify-content: stretch; }
+.journey__map { position: relative; height: clamp(11rem, 24vw, 20rem); }
+.journey__map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.journey__map path { fill: none; stroke: var(--ink); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.journey__map .journey__mid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 4 7; }
+.journey__stop { position: absolute; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; translate: -50% -50%; text-decoration: none; cursor: pointer; }
+.journey__stop b { display: grid; place-items: center; width: 2.125rem; height: 2.125rem; border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 0.9375rem; font-weight: 700; transition: scale var(--duration-medium) var(--ease-spring); }
+.journey__stop:hover b { scale: 1.12; }
+.journey__stop[aria-pressed="true"] b { scale: 1.2; border-color: var(--coral-500); background: var(--coral-500); color: #17181b; }
+.journey .story__notes { justify-items: center; text-align: center; }
+.journey .story__note { justify-items: center; gap: var(--air-s); max-width: 34rem; }
+.journey .h2 { font-size: clamp(1.375rem, 1.2rem + 0.9vw, 2rem); font-weight: 700; letter-spacing: -0.03em; }
+@media (max-width: 40rem) { .journey__stop { width: 2.75rem; } .journey__stop b { width: 1.75rem; height: 1.75rem; font-size: 0.8125rem; } }
+
+/* Elite: el menú de antes y el de ahora */
+.menus { display: grid; gap: var(--space-12) clamp(3rem, 8vw, 8rem); align-items: start; }
+.menus ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: var(--air-m) 0 0; padding: 0; list-style: none; color: var(--color-text-muted); font-size: 1.125rem; line-height: 1.7; }
+.menus li { text-decoration: line-through; text-decoration-color: var(--line); }
+.menus__new ul { display: grid; gap: var(--space-3); color: var(--ink); font-size: clamp(1.75rem, 1.3rem + 1.9vw, 3rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.038em; }
+.menus__new li { text-decoration: none; }
+@media (min-width: 52rem) { .menus { grid-template-columns: 1fr 1.2fr; } }
+.caso .gallery__slide > img { border-color: transparent; }
+@media (max-width: 51.99rem) {
+  .opener .case { min-height: 0; gap: var(--space-4); padding-top: var(--space-4); }
+  .opener .case__text { padding-bottom: var(--space-8); }
+  .opener__kind { margin-top: var(--space-6); }
+}
+.brief__facts dd .link { display: inline-flex; align-items: center; min-height: 2.75rem; margin-block: -0.625rem; }
+/* Chrome pierde los toques dentro de un elemento girado en 3D si la pantalla no se aísla */
+.phone--flow .flow__phone { isolation: isolate; }
+.phone--flow .flow__spot { z-index: 2; }
+/* Resultados medidos, uno al lado del otro */
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--space-8) clamp(2rem, 4vw, 4rem); margin: 0; }
+.figures > div { display: grid; gap: var(--space-3); align-content: start; padding-top: var(--space-6); border-top: var(--hair); }
+.figures dt { order: 2; color: var(--color-text-muted); line-height: 1.45; }
+.figures dd { margin: 0; font-size: clamp(2.5rem, 1.9rem + 2.4vw, 4.25rem); font-weight: 700; line-height: 1; letter-spacing: -0.045em; }
+.caso .note { margin-top: var(--air-m); text-align: center; }
+.caso .phone--flow .glass { background: #fff; }
