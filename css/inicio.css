@@ -40,6 +40,7 @@
 /* Hero: las curvas forman una cima donde está el punto, y el punto sigue el cursor */
 .hello { position: relative; display: grid; place-items: center; min-height: calc(100svh - var(--header-height)); padding: var(--space-12) var(--space-gutter) var(--space-16); overflow: clip; touch-action: pan-y; }
 .hello .lines { -webkit-mask: radial-gradient(60% 46% at 50% 50%, rgb(0 0 0 / 0.3) 45%, #000); mask: radial-gradient(60% 46% at 50% 50%, rgb(0 0 0 / 0.3) 45%, #000); }
+@media (prefers-reduced-motion: reduce) { .hello .lines { background: url("../img/inicio/curvas.svg") 50% 50% / cover no-repeat; opacity: 0.6; } }
 .hello__dot { display: none; position: absolute; left: -0.625rem; top: -0.625rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--color-dot); pointer-events: none; }
 .hello__text { position: relative; display: grid; gap: var(--space-6); justify-items: center; text-align: center; }
 .hello h1 { max-width: 10em; font-size: clamp(2.625rem, 1.3rem + 5.2vw, 6rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.048em; text-wrap: balance; }
@@ -89,7 +90,6 @@
 @media (max-width: 51.99rem) and (max-height: 38rem) { .is-live .case__text > p:not(.muted) { display: none; } }
 
 .block { position: relative; padding-block: clamp(5rem, 4rem + 6vw, 10rem); scroll-margin-top: var(--header-height); }
-.block--lines::before { content: ""; position: absolute; inset: 0 0 auto; height: 44rem; background: url("../img/inicio/curvas.svg") 50% 50% / max(100%, 60rem) auto no-repeat; opacity: 0.5; pointer-events: none; }
 .block > .container { position: relative; }
 .block + .block { padding-top: 0; }
 .phrase { max-width: 14em; font-size: clamp(2.125rem, 1.35rem + 3.1vw, 4.25rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.042em; text-wrap: balance; }

@@ -184,6 +184,8 @@
     const px = (x, d) => mid + (f * (x - camX)) / d, py = (y, d) => sky + (f * (tall - y)) / d;
     ctx.clearRect(0, 0, W, H);
     ctx.lineCap = 'round';
+    // Las curvas solo aparecen en el trayecto: en cada parada el fondo queda limpio
+    const moving = ease(clamp((Math.abs(pos - Math.round(pos)) - 0.004) / 0.12));
     const layer = ({ cell, bands }, from, to, step) => {
       for (let d0 = to; d0 > from; d0 -= step) {
         const lo = Math.max(from, d0 - step), p = new Path2D();
@@ -201,12 +203,11 @@
         }
         const m = (lo + d0) / 2;
         ctx.lineWidth = clamp(11 / m, 0.6, 1.5);
-        ctx.strokeStyle = `rgb(${tone.curve} / ${(0.62 * clamp((FAR - 8 - m) / 52) ** 1.5 * clamp((m - 1) / 5)).toFixed(3)})`;
+        ctx.strokeStyle = `rgb(${tone.curve} / ${(0.62 * moving * clamp((FAR - 8 - m) / 52) ** 1.5 * clamp((m - 1) / 5)).toFixed(3)})`;
         ctx.stroke(p);
       }
     };
-    layer(broad, 21, FAR, 6);
-    layer(fine, 2, 21, 3);
+    if (moving) { layer(broad, 21, FAR, 6); layer(fine, 2, 21, 3); }
     // El camino por recorrer va punteado; el recorrido, en coral
     const here = pos * GAP;
     for (let z = Math.ceil((z0 + 58) / 1.1) * 1.1; z > here + 0.7; z -= 1.1) {
