@@ -253,52 +253,103 @@
       ctx.lineWidth = Math.max(1, (3 * NEAR) / d); ctx.strokeStyle = edge; ctx.stroke();
     };
     cases.forEach((_, n) => mark(trail(n * GAP), n * GAP, 24, tone.paper, `rgb(${tone.ink})`));
-    // El carrito: un sedán azul de tres volúmenes que gira con el camino y salta apenas al andar
+    // El carro: un sedán azul como el Logan, de capó corto, techo alto y baúl corto. Gira con el camino y salta apenas al andar
     const yaw = Math.atan2(trail(here + 0.6) - trail(here - 0.6), 1.2), sin = Math.sin(yaw), cos = Math.cos(yaw), hop = 0.022 * moving * Math.sin(here * 5);
     const at3 = (...v) => { const [x, y, z] = v.map((n) => n * 0.86), d = NEAR + z * cos - x * sin; return [px(trail(here) + x * cos + z * sin, d), py(y + hop, d)]; };
-    const face = (pts, color) => {
-      const q = pts.map((v) => at3(...v));
-      // Solo se pintan las caras que miran hacia ti
-      if (q.reduce((s, [x, y], n) => { const [u, v] = q[(n + 1) % q.length]; return s + x * v - u * y; }, 0) >= 0) return;
+    // Una cara: se orienta hacia afuera, se oculta si no mira hacia ti y se aclara según la luz
+    const skin = (pts, color, lit, away) => {
+      const mean = [0, 1, 2].map((i) => pts.reduce((s, p) => s + p[i], 0) / pts.length), out = away || [mean[0], mean[1] - 0.34, mean[2] * 0.4];
+      let n = [0, 0, 0];
+      pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; n = [n[0] + (p[1] - q[1]) * (p[2] + q[2]), n[1] + (p[2] - q[2]) * (p[0] + q[0]), n[2] + (p[0] - q[0]) * (p[1] + q[1])]; });
+      const flip = n[0] * out[0] + n[1] * out[1] + n[2] * out[2] > 0, size = Math.hypot(...n) || 1, q = (flip ? [...pts].reverse() : pts).map((v) => at3(...v));
+      if (q.reduce((s, [x, y], i) => { const [u, v] = q[(i + 1) % q.length]; return s + x * v - u * y; }, 0) >= 0) return;
+      const [nx, ny, nz] = n.map((v) => (flip ? v : -v) / size), light = 0.8 + 0.46 * Math.max(0, ny) + 0.1 * -nx - 0.06 * nz;
       ctx.beginPath();
-      q.forEach(([x, y], n) => (n ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+      q.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
       ctx.closePath();
-      ctx.fillStyle = ctx.strokeStyle = color;
-      ctx.lineJoin = 'round'; ctx.lineWidth = unit * 0.045;
+      ctx.fillStyle = ctx.strokeStyle = lit ? `rgb(${color.map((c) => Math.min(255, Math.round(c * light))).join(' ')})` : color;
+      ctx.lineJoin = 'round'; ctx.lineWidth = unit * (lit ? 0.02 : 0.008);
       ctx.fill(); ctx.stroke();
     };
-    // w0/w1: ancho abajo y arriba; b0/f0 y b1/f1: atrás y adelante, abajo y arriba
-    const box = (x, y0, y1, w0, w1, b0, f0, b1, f1, [back, side, roof]) => {
-      const A = [x - w0, y0, b0], B = [x + w0, y0, b0], C = [x + w0, y0, f0], D = [x - w0, y0, f0], E = [x - w1, y1, b1], F = [x + w1, y1, b1], G = [x + w1, y1, f1], I = [x - w1, y1, f1];
-      face([D, A, E, I], side); face([B, C, G, F], side); face([A, B, F, E], back); face([E, F, G, I], roof);
-    };
-    const [gx, gy] = at3(0, 0, 0), wheel = ['#17181b', '#24262c', '#2e3037'];
+    const blue = [44, 92, 196], glass = '#18202e', tire = '#17181b', seam = '#1c3f92';
+    const [gx, gy] = at3(0, 0, 0);
     ctx.fillStyle = 'rgb(18 20 28 / 0.22)';
     ctx.beginPath(); ctx.ellipse(gx, gy + 2, unit * 0.6, unit * 0.26, 0, 0, 7); ctx.fill();
-    // Una pieza sobre una cara: u y v van de 0 a 1 entre sus esquinas
-    const patch = ([a, b, c, d], u0, u1, v0, v1, color) => {
-      const at = (u, v) => a.map((_, i) => (a[i] * (1 - u) + b[i] * u) * (1 - v) + (d[i] * (1 - u) + c[i] * u) * v);
-      face([at(u0, v0), at(u1, v0), at(u1, v1), at(u0, v1)], color);
-    };
-    const paint = ['#2b46ac', '#3451bd', '#5876da'], glass = '#1b2130', tire = '#17181b';
-    [0.52, -0.5].forEach((z) => [-0.29, 0.29].forEach((x) => box(x, 0, 0.24, 0.07, 0.07, z - 0.1, z + 0.1, z - 0.13, z + 0.13, [tire, tire, tire])));
-    // Carrocería con capó y baúl, y encima la cabina
-    box(0, 0.11, 0.47, 0.37, 0.35, -0.86, 0.86, -0.84, 0.8, paint);
-    box(0, 0.48, 0.78, 0.33, 0.26, -0.5, 0.46, -0.3, 0.16, paint);
-    const tail = [[-0.37, 0.11, -0.86], [0.37, 0.11, -0.86], [0.35, 0.47, -0.84], [-0.35, 0.47, -0.84]];
-    const rear = [[-0.33, 0.48, -0.5], [0.33, 0.48, -0.5], [0.26, 0.78, -0.3], [-0.26, 0.78, -0.3]];
-    patch(rear, 0.1, 0.9, 0.16, 0.84, glass);
-    patch(tail, 0.03, 0.97, 0.03, 0.14, '#1f3488');
-    patch(tail, 0.36, 0.64, 0.36, 0.52, '#f3f1ea');
-    // Luces traseras altas, en las esquinas
-    [[0.03, 0.12], [0.88, 0.97]].forEach(([u0, u1]) => { patch(tail, u0, u1, 0.42, 0.92, '#e2412f'); patch(tail, u0 + 0.02, u1 - 0.02, 0.54, 0.62, '#ffe1b0'); });
-    [-1, 1].forEach((k) => {
-      const order = (q) => (k < 0 ? [q[1], q[0], q[3], q[2]] : q);
-      const cabin = order([[k * 0.33, 0.48, -0.5], [k * 0.33, 0.48, 0.46], [k * 0.26, 0.78, 0.16], [k * 0.26, 0.78, -0.3]]);
-      const m = (u) => (k < 0 ? 1 - u : u);
-      [[0.13, 0.46], [0.52, 0.87]].forEach(([u, v]) => patch(cabin, Math.min(m(u), m(v)), Math.max(m(u), m(v)), 0.16, 0.82, glass));
-      [0.52, -0.5].forEach((z) => [[0.15, tire], [0.075, '#c3c8d2']].forEach(([r, color]) => face(Array.from({ length: 14 }, (_, i) => { const t = (k * i * Math.PI) / 7; return [k * 0.372, 0.15 + r * Math.sin(t), z + r * Math.cos(t)]; }), color)));
+    // Carrocería, de atrás hacia adelante: posición, medio ancho, borde inferior, línea media y borde superior
+    const hull = [[-0.88, 0.29, 0.16, 0.34, 0.5], [-0.8, 0.36, 0.12, 0.35, 0.555], [-0.55, 0.375, 0.11, 0.36, 0.57], [0, 0.378, 0.11, 0.36, 0.55], [0.45, 0.375, 0.11, 0.35, 0.53], [0.7, 0.355, 0.12, 0.33, 0.475], [0.86, 0.28, 0.15, 0.29, 0.39]];
+    const [r0] = hull, tuck = (w) => w * 0.94;
+    const wheels = (side) => [0.53, -0.53].forEach((z) => {
+      const disc = (r, x, color, from = 0, to = 24) => skin(Array.from({ length: to - from + (to - from < 24 ? 1 : 0) }, (_, i) => { const t = ((from + i) * Math.PI) / 12; return [side * x, 0.155 + r * Math.sin(t), z + r * Math.cos(t)]; }), color);
+      disc(0.19, 0.38, '#10182c', 0, 12);
+      disc(0.158, 0.384, tire); disc(0.108, 0.388, '#cfd4dd');
+      // Rines de siete radios, que ruedan con el camino
+      for (let s = 0; s < 7; s++) {
+        const t = -here * 5 + (s * Math.PI * 2) / 7, p = (r, o) => [side * 0.392, 0.155 + r * Math.sin(t + o), z + r * Math.cos(t + o)];
+        skin([p(0.04, 0), p(0.09, 0.26), p(0.09, -0.26)], '#4a505c');
+      }
     });
+    // El ancho de las llantas, que asoma por debajo de la carrocería
+    [0.53, -0.53].forEach((z) => [-1, 1].forEach((s) => {
+      for (let i = 0; i < 16; i++) {
+        const [t, u] = [i, i + 1].map((k) => (k * Math.PI) / 8), p = (x, k) => [s * x, 0.155 + 0.158 * Math.sin(k), z + 0.158 * Math.cos(k)];
+        skin([p(0.24, t), p(0.384, t), p(0.384, u), p(0.24, u)], tire, false, [0, Math.sin((t + u) / 2), Math.cos((t + u) / 2)]);
+      }
+    }));
+    for (let i = 0; i < hull.length - 1; i++) {
+      const [z1, w1, b1, m1, t1] = hull[i], [z2, w2, b2, m2, t2] = hull[i + 1];
+      [-1, 1].forEach((s) => {
+        skin([[s * w1 * 0.97, b1, z1], [s * w2 * 0.97, b2, z2], [s * w2, m2, z2], [s * w1, m1, z1]], blue.map((c) => c * 0.88), true);
+        skin([[s * w1, m1, z1], [s * w2, m2, z2], [s * tuck(w2), t2, z2], [s * tuck(w1), t1, z1]], blue, true);
+      });
+      skin([[-tuck(w1), t1, z1], [tuck(w1), t1, z1], [tuck(w2), t2, z2], [-tuck(w2), t2, z2]], blue, true);
+    }
+    // Atrás: baúl, defensa, placa sin marca y luces en las esquinas
+    const back = (x0, x1, y0, y1, color, lit) => skin([[x0, y0, r0[0] - 0.004], [x1, y0, r0[0] - 0.004], [x1, y1, r0[0] - 0.004], [x0, y1, r0[0] - 0.004]], color, lit);
+    back(-r0[1], r0[1], r0[2], r0[4], blue, true);
+    back(-0.27, 0.27, 0.165, 0.205, '#18233f');
+    back(-0.25, 0.25, 0.288, 0.296, seam);
+    back(-0.1, 0.1, 0.335, 0.4, '#f3f1ea');
+    back(-0.11, 0.11, 0.425, 0.44, '#cfd4dd');
+    [-1, 1].forEach((s) => {
+      const lamp = (y0, y1, color, o) => {
+        back(Math.min(s * 0.2, s * 0.285), Math.max(s * 0.2, s * 0.285), y0, y1, color);
+        skin([[s * (0.287 + o), y0, -0.884], [s * (0.352 + o), y0, -0.808], [s * (0.345 + o), y1, -0.808], [s * (0.28 + o), y1, -0.884]], color);
+      };
+      lamp(0.335, 0.485, '#d8321f', 0.004); lamp(0.385, 0.415, '#ffd9b5', 0.007);
+    });
+    [-1, 1].forEach((s) => {
+      const on = (pts, color, x = 0.381) => skin(pts.map(([z, y]) => [s * x * (y > 0.36 ? 1 - ((y - 0.36) / 0.2) * 0.055 : 1), y, z]), color);
+      on([[-0.34, 0.115], [0.34, 0.115], [0.34, 0.15], [-0.34, 0.15]], '#18233f');
+      // Puertas y manijas
+      [-0.1, 0.35].forEach((z) => on([[z, 0.17], [z + 0.008, 0.17], [z + 0.008, 0.535], [z, 0.535]], seam));
+      on([[-0.37, 0.36], [-0.362, 0.36], [-0.382, 0.55], [-0.39, 0.55]], seam);
+      [-0.32, 0].forEach((z) => on([[z, 0.45], [z + 0.075, 0.45], [z + 0.075, 0.475], [z, 0.475]], '#18233f'));
+      on([[0.68, 0.36], [0.79, 0.34], [0.77, 0.42], [0.66, 0.46]], '#e4e9f0', 0.362);
+      wheels(s);
+    });
+    // Cabina: vidrio trasero, techo curvo, parabrisas y tres ventanas por lado
+    const dome = [[-0.66, 0.562], [-0.42, 0.79], [-0.22, 0.835], [0.04, 0.835], [0.2, 0.79], [0.52, 0.525]], half = (y) => 0.348 - ((y - 0.53) / 0.305) * 0.085;
+    [-1, 1].forEach((s) => {
+      skin(dome.map(([z, y]) => [s * half(y), y, z]), blue, true);
+      [[[0.39, 0.565], [0.185, 0.745], [0.05, 0.785], [-0.08, 0.79], [-0.08, 0.565]], [[-0.115, 0.565], [-0.115, 0.79], [-0.24, 0.785], [-0.36, 0.75], [-0.36, 0.575]], [[-0.39, 0.58], [-0.39, 0.735], [-0.44, 0.7], [-0.53, 0.605], [-0.52, 0.585]]].forEach((w) => skin(w.map(([z, y]) => [s * (half(y) + 0.004), y, z]), glass));
+    });
+    for (let i = 0; i < dome.length - 1; i++) {
+      const [z1, y1] = dome[i], [z2, y2] = dome[i + 1], at = (u, v, up = 0) => { const y = y1 + (y2 - y1) * v; return [u * half(y), y + up, z1 + (z2 - z1) * v]; };
+      skin([at(-1, 0), at(1, 0), at(1, 1), at(-1, 1)], blue, true);
+      if (i === 0 || i === dome.length - 2) {
+        skin([at(-0.88, 0.1, 0.003), at(0.88, 0.1, 0.003), at(0.86, 0.93, 0.003), at(-0.86, 0.93, 0.003)], glass);
+        if (!i) skin([at(-0.6, 0.12, 0.005), at(-0.25, 0.12, 0.005), at(0.1, 0.9, 0.005), at(-0.2, 0.9, 0.005)], '#2b3850');
+      }
+    }
+    // Espejos y antena
+    [-1, 1].forEach((s) => {
+      const x = [s * 0.35, s * 0.43];
+      skin([[x[0], 0.56, 0.3], [x[1], 0.57, 0.3], [x[1], 0.625, 0.3], [x[0], 0.62, 0.3]], '#18233f');
+      skin([[x[0], 0.62, 0.3], [x[1], 0.625, 0.3], [x[1], 0.6, 0.36], [x[0], 0.6, 0.36]], blue, true);
+    });
+    const [ax, ay] = at3(0, 0.83, 0.08), [bx, by] = at3(0, 0.99, -0.12);
+    ctx.strokeStyle = `rgb(${tone.ink})`; ctx.lineWidth = Math.max(1, unit * 0.01);
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
     // Cada pantalla vive en su parada: misma perspectiva que el mapa
     cases.forEach((c, n) => {
       const { shot, text, x, y } = spots[n], d = n * GAP - z0, s = NEAR / d;
@@ -388,7 +439,7 @@
     history.replaceState(null, '', a.hash);
     go(i);
   });
-  cases.forEach((c, i) => c.querySelector('.case__screen').addEventListener('click', () => { if (i !== near) go(i); }));
+  cases.forEach((c, i) => c.querySelector('.case__screen').addEventListener('click', (e) => { if (i !== near) { e.preventDefault(); go(i); } })); // el de enfrente abre su caso; los lejanos acercan el camino
   addEventListener('keydown', (e) => {
     const way = { ArrowRight: 1, ArrowLeft: -1 }[e.key], r = drive.getBoundingClientRect();
     if (!way || e.altKey || e.metaKey || e.ctrlKey || r.top > innerHeight / 2 || r.bottom < innerHeight / 2) return;
