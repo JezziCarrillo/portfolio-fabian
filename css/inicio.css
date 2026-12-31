@@ -126,9 +126,9 @@
 .is-live .case__screen { transform-origin: 50% 100%; will-change: transform; }
 .is-live .case__open { pointer-events: auto; }
 .is-live .road { position: absolute; z-index: 2; inset: auto 0 0; display: grid; place-items: center; height: calc(var(--foot) * 1rem); padding-inline: var(--space-gutter); background: linear-gradient(transparent, var(--paper) 45%); }
-.is-live .road__names { position: relative; width: fit-content; min-width: min(100%, 30rem); max-width: 100%; gap: var(--space-8); overflow-x: auto; scrollbar-width: none; }
+.is-live .road__names { position: relative; width: fit-content; min-width: min(100%, 36rem); max-width: 100%; gap: var(--space-8); overflow-x: auto; scrollbar-width: none; }
 .is-live .road { grid-template-columns: minmax(0, 1fr); }
-.is-live .road::before, .is-live .road::after { content: ""; position: absolute; top: 0.875rem; left: 50%; width: min(100% - 2 * var(--space-gutter), 30rem); margin-left: calc(min(100% - 2 * var(--space-gutter), 30rem) / -2); height: 2px; border-radius: 2px; background: var(--color-border); }
+.is-live .road::before, .is-live .road::after { content: ""; position: absolute; top: 0.875rem; left: 50%; width: min(100% - 2 * var(--space-gutter), 36rem); margin-left: calc(min(100% - 2 * var(--space-gutter), 36rem) / -2); height: 2px; border-radius: 2px; background: var(--color-border); }
 .is-live .road::after { background: var(--color-dot); scale: var(--done, 0) 1; transform-origin: 0 50%; }
 @media (max-width: 51.99rem) {
   .is-live .case { grid-template-rows: auto minmax(0, 1fr); align-content: start; gap: var(--space-6); padding-top: var(--space-6); }

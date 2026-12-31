@@ -142,3 +142,19 @@
 .figures dd { margin: 0; font-size: clamp(2.5rem, 1.9rem + 2.4vw, 4.25rem); font-weight: 700; line-height: 1; letter-spacing: -0.045em; }
 .caso .note { margin-top: var(--air-m); text-align: center; }
 .caso .phone--flow .glass { background: #fff; }
+
+/* Diana Dussan: prioridades y voz */
+.caso--diana-dussan .opener { --hero: #7d1446; }
+[data-theme="dark"] .caso--diana-dussan .opener { --hero: #560f31; }
+.ranks { display: grid; gap: var(--space-12) clamp(2.5rem, 5vw, 5rem); align-items: start; }
+.ranks > div { padding-top: var(--space-6); border-top: var(--hair); }
+.ranks > div:first-child { border-top: 2px solid var(--color-dot); }
+.ranks h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.025em; }
+.ranks ul { display: grid; gap: var(--space-3); margin: var(--space-6) 0 0; padding: 0; list-style: none; font-size: 1.125rem; line-height: 1.35; }
+.ranks > div:first-child ul { font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.032em; }
+@media (min-width: 52rem) { .ranks { grid-template-columns: 1.4fr 1fr 1fr; } }
+.voice { display: grid; margin: 0; }
+.voice > div { display: grid; gap: var(--space-2) clamp(2rem, 5vw, 5rem); align-items: baseline; padding-block: var(--space-8); border-top: var(--hair); }
+.voice dt { color: var(--color-text-muted); font-size: 1.125rem; text-decoration: line-through; text-decoration-color: var(--color-border-control); }
+.voice dd { margin: 0; font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2.125rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.032em; text-wrap: balance; }
+@media (min-width: 52rem) { .voice > div { grid-template-columns: 1fr 1.6fr; } }
