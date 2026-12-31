@@ -4,20 +4,19 @@
 .caso .progress { background: var(--color-dot); }
 
 /* Portada: un color por caso, y el dispositivo se asoma fuera de él */
-.opener { --hero: #46286f; --on: #fff; --soft: #dccdf2; position: relative; background: linear-gradient(var(--hero) calc(100% - 5rem), transparent 0); color: var(--on); --color-focus: var(--on); }
-.caso--elite .opener { --hero: #17140d; --soft: #e6c67a; }
-.caso--mercado-pago .opener { --hero: #c9e9fa; --on: #12202e; --soft: #2d4a60; }
-.caso--cream-sensation .opener { --hero: #f9c6d8; --on: #35131f; --soft: #7a2a48; }
-[data-theme="dark"] .caso--cream-sensation .opener { --hero: #6d2342; --on: #fff; --soft: #fbd3e0; }
+.opener { --hero: #46286f; --on: #fff; position: relative; background: linear-gradient(var(--hero) calc(100% - 5rem), transparent 0); color: var(--on); --color-focus: var(--on); }
+.caso--elite .opener { --hero: #17140d; }
+.caso--mercado-pago .opener { --hero: #c9e9fa; --on: #12202e; }
+.caso--cream-sensation .opener { --hero: #f9c6d8; --on: #35131f; }
+[data-theme="dark"] .caso--cream-sensation .opener { --hero: #6d2342; --on: #fff; }
 [data-theme="dark"] .caso--elite .opener { --hero: #2b2415; }
-[data-theme="dark"] .caso--mercado-pago .opener { --hero: #0d3a55; --on: #fff; --soft: #bfe3f6; }
+[data-theme="dark"] .caso--mercado-pago .opener { --hero: #0d3a55; --on: #fff; }
 .opener .case { min-height: min(44rem, calc(100svh - var(--header-height))); padding-block: var(--space-12) 0; }
 .opener .case__text { padding-bottom: 7rem; }
 .opener__back { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; color: inherit; font-size: var(--text-sm); text-decoration: none; }
 .opener__back svg { width: 1.125rem; transition: translate var(--duration-medium) var(--ease-out); }
 .opener__back:hover svg { translate: -4px 0; }
-.opener__kind { margin-top: var(--air-l); color: var(--soft); }
-.opener .case__title { font-size: clamp(2.625rem, 1.5rem + 4.2vw, 5rem); line-height: 1; }
+.opener .case__title { margin-top: var(--air-l); font-size: clamp(2.625rem, 1.5rem + 4.2vw, 5rem); line-height: 1; }
 .opener .case__text > .opener__lead { max-width: 24em; font-size: clamp(1.1875rem, 1.1rem + 0.5vw, 1.5rem); line-height: 1.45; }
 .opener .case__screen { align-self: end; }
 .caso .case-cover { overflow: visible; border-radius: 0; aspect-ratio: auto; }
@@ -86,21 +85,38 @@
 
 .phone--pos { --ratio: 0.4517; } .phone--cs { --ratio: 0.4635; }
 
-/* Elite: la curva de la experiencia, con una parada por momento */
-.journey { gap: var(--space-12); }
-.caso .journey { grid-template-columns: minmax(0, 1fr); justify-content: stretch; }
-.journey__map { position: relative; height: clamp(11rem, 24vw, 20rem); }
-.journey__map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.journey__map path { fill: none; stroke: var(--ink); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
-.journey__map .journey__mid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 4 7; }
-.journey__stop { position: absolute; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; translate: -50% -50%; text-decoration: none; cursor: pointer; }
-.journey__stop b { display: grid; place-items: center; width: 2.125rem; height: 2.125rem; border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 0.9375rem; font-weight: 700; transition: scale var(--duration-medium) var(--ease-spring); }
-.journey__stop:hover b { scale: 1.12; }
-.journey__stop[aria-pressed="true"] b { scale: 1.2; border-color: var(--coral-500); background: var(--coral-500); color: #17181b; }
-.journey .story__notes { justify-items: center; text-align: center; }
-.journey .story__note { justify-items: center; gap: var(--air-s); max-width: 34rem; }
-.journey .h2 { font-size: clamp(1.375rem, 1.2rem + 0.9vw, 2rem); font-weight: 700; letter-spacing: -0.03em; }
-@media (max-width: 40rem) { .journey__stop { width: 2.75rem; } .journey__stop b { width: 1.75rem; height: 1.75rem; font-size: 0.8125rem; } }
+/* Elite: el camino del cliente. En pantallas anchas es una curva por etapas; en las demás, una lista vertical */
+.journey { position: relative; display: grid; gap: var(--space-12); max-width: 34rem; margin-inline: auto; }
+.journey__map { display: none; }
+.journey__stage > h3 { padding-bottom: var(--space-3); border-bottom: 1px solid var(--line); color: var(--ink); font-size: 1.125rem; font-weight: 700; }
+.journey ol { display: grid; margin: 0; padding: 0; list-style: none; }
+.journey__step { position: relative; padding: var(--space-6) 0 0 2.5rem; }
+.journey__step::before { content: ""; position: absolute; inset: 0 auto 0 calc(0.75rem - 1px); width: 2px; background: var(--ink); }
+.journey .journey__step h4 { margin: 0; color: var(--ink); font-size: 1.125rem; font-weight: 700; line-height: 1.25; }
+.journey .journey__step p { margin: var(--space-1) 0 0; color: var(--color-text-muted); font-size: 1rem; line-height: 1.45; }
+.journey__spot i { position: absolute; top: calc(var(--space-6) + 0.7rem); left: 0.75rem; width: 0.875rem; height: 0.875rem; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 5px var(--paper); translate: -50% -50%; }
+.is-low .journey__spot i { width: 1.375rem; height: 1.375rem; background: var(--coral-500); }
+.journey__tag { display: inline-block; margin-bottom: var(--space-1); color: var(--ink); font-size: 0.9375rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--coral-500); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+@media (min-width: 64rem) {
+  .journey { --map: 19rem; --head: 3.25rem; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0; max-width: none; }
+  .journey__stage { grid-column: span var(--n); }
+  .journey__stage > h3 { height: var(--head); padding: 0; margin-right: var(--space-6); }
+  .journey__stage:last-child > h3 { margin-right: 0; }
+  .journey ol { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+  .journey__step { padding: 0 var(--space-2); text-align: center; }
+  .journey .journey__step h4 { display: grid; align-content: end; min-height: 2.5em; }
+  .journey__step::before { content: none; }
+  .journey__spot { position: relative; height: var(--map); margin-bottom: var(--space-4); }
+  .journey__spot i { top: var(--y); left: 50%; }
+  .journey__tag { position: absolute; top: calc(var(--y) + 1.5rem); left: 50%; margin: 0; white-space: nowrap; translate: -50% 0; }
+  .journey__map { position: absolute; inset: var(--head) 0 auto; display: block; height: var(--map); }
+  .journey__map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .journey__map path { fill: none; stroke: var(--ink); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+  .journey__map .journey__mid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 4 7; }
+  .journey__map span { position: absolute; left: 0; color: var(--color-text-muted); font-size: 0.9375rem; }
+  .journey__map span:first-of-type { top: var(--space-4); }
+  .journey__map span:last-of-type { bottom: 0; }
+}
 
 /* Elite: el menú de antes y el de ahora */
 .menus { display: grid; gap: var(--space-12) clamp(3rem, 8vw, 8rem); align-items: start; }
@@ -113,7 +129,7 @@
 @media (max-width: 51.99rem) {
   .opener .case { min-height: 0; gap: var(--space-4); padding-top: var(--space-4); }
   .opener .case__text { padding-bottom: var(--space-8); }
-  .opener__kind { margin-top: var(--space-6); }
+  .opener .case__title { margin-top: var(--space-6); }
 }
 .brief__facts dd .link { display: inline-flex; align-items: center; min-height: 2.75rem; margin-block: -0.625rem; }
 /* Chrome pierde los toques dentro de un elemento girado en 3D si la pantalla no se aísla */
